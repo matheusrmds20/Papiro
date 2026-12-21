@@ -12,8 +12,8 @@ from sqlalchemy.orm import Session
 from starlette.concurrency import run_in_threadpool
 
 from app.api.deps import get_current_user, get_db
-from app.api.exceptions import (
-    BookCommerceException,
+from app.api.domain import (
+    DomainException,
     IntegrationUnavailableError,
 )
 from app.api.limiter import limiter
@@ -236,7 +236,7 @@ async def process_webhook(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Dependência indisponível, reenvie a notificação.",
         ) from exc
-    except BookCommerceException:
+    except DomainException:
         # D23b: erro de negócio definitivo -> o provedor não deve reenviar.
         logger.exception(
             "Webhook rejeitado por regra de negócio (id=%s, topic=%s)",

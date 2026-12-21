@@ -2,7 +2,7 @@ from unittest.mock import Mock, patch
 
 from helpers import assert_error, assert_validation_error, auth_user_payload
 
-from app.api.exceptions import (
+from app.api.domain import (
     AccountLockedException,
     InactiveUserException,
     InvalidCredentialsException,

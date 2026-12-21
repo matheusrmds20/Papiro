@@ -2,7 +2,7 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from app.api.exceptions import (
+from app.api.domain import (
     ConflictException,
     CouponNotFoundException,
     ProductNotFoundException,

@@ -1,7 +1,7 @@
 import mercadopago
 from mercadopago.config import RequestOptions
 
-from app.api.exceptions import (
+from app.api.domain import (
     IntegrationRejectedError,
     IntegrationUnavailableError,
 )

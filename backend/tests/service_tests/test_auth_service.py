@@ -5,7 +5,7 @@ from unittest.mock import Mock, patch
 import pytest
 
 import app.services.auth_service as auth_module
-from app.api.exceptions import (
+from app.api.domain import (
     InactiveUserException,
     InvalidCredentialsException,
     InvalidTokenException,

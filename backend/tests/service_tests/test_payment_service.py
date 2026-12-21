@@ -2,7 +2,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from app.api.exceptions import (
+from app.api.domain import (
     BadRequestException,
     ConflictException,
     ForbiddenException,
@@ -209,7 +209,7 @@ class TestGetHistory:
     def test_get_history_user_inexistente_levanta_erro(
         self, payment_service, user_repo
     ):
-        from app.api.exceptions import UserNotFoundException
+        from app.api.domain import UserNotFoundException
 
         user_repo.get_by_id.return_value = None
 

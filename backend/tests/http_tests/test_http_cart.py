@@ -3,7 +3,7 @@ from unittest.mock import Mock, patch
 import pytest
 from helpers import assert_error, assert_validation_error, cart_item_payload, cart_payload
 
-from app.api.exceptions import (
+from app.api.domain import (
     CartNotFoundException,
     ConflictException,
     InsufficientStockException,

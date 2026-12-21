@@ -4,7 +4,7 @@ from unittest.mock import Mock, patch
 import pytest
 from helpers import assert_error, assert_validation_error, user_payload
 
-from app.api.exceptions import (
+from app.api.domain import (
     BadRequestException,
     EmailAlreadyExistsException,
     UserNotFoundException,

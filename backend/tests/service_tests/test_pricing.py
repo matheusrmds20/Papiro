@@ -3,7 +3,7 @@ from decimal import Decimal
 
 import pytest
 
-from app.api.exceptions import InvalidCouponException
+from app.api.domain import InvalidCouponException
 from app.models.coupon import Coupon, DiscountType
 from app.services.pricing import (
     calcular_desconto,

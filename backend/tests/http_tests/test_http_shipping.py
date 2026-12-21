@@ -7,7 +7,7 @@ from helpers import (
     shipping_apply_response,
 )
 
-from app.api.exceptions import (
+from app.api.domain import (
     OrderNotFoundException,
     ShippingCalculationException,
     ShippingNotConfiguredException,

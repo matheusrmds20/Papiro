@@ -1,6 +1,6 @@
 import pytest
 
-from app.api.exceptions import (
+from app.api.domain import (
     CategoryNotFoundException,
     ConflictException,
     InsufficientPermissionException,

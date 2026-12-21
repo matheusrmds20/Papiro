@@ -7,7 +7,7 @@ from jose import ExpiredSignatureError, JWTError
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.api.exceptions import (
+from app.api.domain import (
     AccountLockedException,
     InactiveUserException,
     InvalidCredentialsException,

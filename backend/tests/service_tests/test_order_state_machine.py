@@ -2,7 +2,7 @@
 
 import pytest
 
-from app.api.exceptions import InvalidStateTransitionException
+from app.api.domain import InvalidStateTransitionException
 from app.models.order import OrderStatus
 from app.services.order_state_machine import (
     assert_admin_transition,

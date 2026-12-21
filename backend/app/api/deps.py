@@ -5,7 +5,7 @@ from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError
 from sqlalchemy.orm import Session
 
-from app.api.exceptions import InsufficientPermissionException
+from app.api.domain import InsufficientPermissionException
 from app.core.config import get_settings
 from app.core.security import decode_token
 from app.db.database import SessionLocal

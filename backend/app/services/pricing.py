@@ -47,7 +47,7 @@ def calcular_totais(
     shipping_cost=0,
 ):
 
-    from app.api.exceptions import InvalidCouponException
+    from app.api.domain import InvalidCouponException
 
     subtotal = Decimal("0")
     for item in itens:

@@ -4,7 +4,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from app.api.exceptions import UserNotFoundException
+from app.api.domain import UserNotFoundException
 from app.db.base import Base
 from app.models.user import User, UserRole
 from app.repositories.user_repo import UserRepository

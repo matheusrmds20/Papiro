@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 
-from app.api.exceptions import (
+from app.api.domain import (
     BadRequestException,
     EmailAlreadyExistsException,
     ForbiddenException,

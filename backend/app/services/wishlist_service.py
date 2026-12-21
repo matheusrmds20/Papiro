@@ -1,5 +1,5 @@
 
-from app.api.exceptions import (
+from app.api.domain import (
     DuplicateWishlistException,
     NotFoundException,
     ProductNotFoundException,
