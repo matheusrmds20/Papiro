@@ -12,6 +12,7 @@ from app.domain.exceptions import (
     PaymentNotFoundException,
     UserNotFoundException,
 )
+from app.domain.pricing import quantize, to_decimal
 from app.integrations.MercadoPago.geteway import MercadoPagoGateway
 from app.models.order import OrderStatus
 from app.models.payment import Payment
@@ -158,7 +159,7 @@ class PaymentService:
                 "id": str(item.product_id),
                 "title": item.products.title,
                 "quantity": item.quantity,
-                "unit_price": item.price,
+                "unit_price": float(item.price),
                 "currency_id": "BRL",
             }
             for item in order_items
@@ -183,7 +184,7 @@ class PaymentService:
                     "id": "frete",
                     "title": "Frete",
                     "quantity": 1,
-                    "unit_price": order.shipping_cost,
+                    "unit_price": float(order.shipping_cost),
                     "currency_id": "BRL",
                 }
             )
@@ -208,15 +209,29 @@ class PaymentService:
 
         total_para_cobrar = order.total
 
+        # A conferência é feita em Decimal sobre os valores do banco
+        # (Numeric). O payload enviado ao gateway continua com números
+        # JSON-friendly (float).
+        valores_itens = [
+            (to_decimal(item.price), item.quantity)
+            for item in order_items
+        ]
+        if order.discount_amount and order.discount_amount > 0:
+            valores_itens.append((-to_decimal(order.discount_amount), 1))
+        if order.shipping_cost and order.shipping_cost > 0:
+            valores_itens.append((to_decimal(order.shipping_cost), 1))
 
-        soma_itens = round(sum(float(i["unit_price"]) * i["quantity"] for i in items), 2)
-        if soma_itens != round(float(total_para_cobrar), 2):
+        soma_itens = quantize(
+            sum((valor * quantidade for valor, quantidade in valores_itens), to_decimal(0))
+        )
+        total_esperado = quantize(to_decimal(total_para_cobrar))
+        if soma_itens != total_esperado:
             logger.error(
-                "Checkout %s: soma dos itens (%.2f) != total do pedido (%.2f)."
+                "Checkout %s: soma dos itens (%s) != total do pedido (%s)."
                 " Abortando para não cobrar valor divergente.",
                 order_id,
                 soma_itens,
-                float(total_para_cobrar),
+                total_esperado,
             )
             raise ConflictException(
                 "O total do pedido está inconsistente. Tente novamente.",

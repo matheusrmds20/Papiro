@@ -1,7 +1,7 @@
 from datetime import datetime
 from enum import StrEnum
 
-from sqlalchemy import Column, DateTime, Enum, Float, ForeignKey, Integer, String
+from sqlalchemy import Column, DateTime, Enum, ForeignKey, Integer, Numeric, String
 from sqlalchemy.orm import relationship
 
 from app.db.base import Base
@@ -32,10 +32,10 @@ class Order(Base):
         nullable=False,
         index=True,
     )
-    subtotal = Column(Float, nullable=False)
-    discount_amount = Column(Float, nullable=False)
-    shipping_cost = Column(Float, nullable=False)
-    total = Column(Float, nullable=False)
+    subtotal = Column(Numeric(10, 2), nullable=False)
+    discount_amount = Column(Numeric(10, 2), nullable=False)
+    shipping_cost = Column(Numeric(10, 2), nullable=False)
+    total = Column(Numeric(10, 2), nullable=False)
     receipt_path = Column(String(500), nullable=True)
     created_at = Column(DateTime, nullable=False, default=datetime.now, index=True)
     updated_at = Column(DateTime, nullable=False, default=datetime.now)

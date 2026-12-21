@@ -1,7 +1,7 @@
 from datetime import datetime
 from enum import StrEnum
 
-from sqlalchemy import Boolean, Column, DateTime, Enum, Float, ForeignKey, Integer, String
+from sqlalchemy import Boolean, Column, DateTime, Enum, ForeignKey, Integer, Numeric, String
 from sqlalchemy.orm import relationship
 
 from app.db.base import Base
@@ -23,9 +23,9 @@ class Coupon(Base):
         default=DiscountType.PERCENTAGE,
         nullable=False,
     )
-    discount_value = Column(Float, nullable=False)
-    min_purchase = Column(Float, nullable=True)
-    max_discount = Column(Float, nullable=True)
+    discount_value = Column(Numeric(10, 2), nullable=False)
+    min_purchase = Column(Numeric(10, 2), nullable=True)
+    max_discount = Column(Numeric(10, 2), nullable=True)
     valid_until = Column(DateTime, nullable=False)
     max_uses = Column(Integer, nullable=True)
     single_use_per_user = Column(
