@@ -1,6 +1,6 @@
 import pytest
 
-from app.api.domain import (
+from app.domain.exceptions import (
     DuplicateWishlistException,
     NotFoundException,
     ProductNotFoundException,

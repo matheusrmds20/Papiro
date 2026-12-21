@@ -1,7 +1,9 @@
 import logging
 from datetime import datetime
 
-from app.api.domain import (
+from app.core.config import get_settings
+from app.db.transaction import transacao
+from app.domain.exceptions import (
     BadRequestException,
     ConflictException,
     ForbiddenException,
@@ -10,8 +12,6 @@ from app.api.domain import (
     PaymentNotFoundException,
     UserNotFoundException,
 )
-from app.core.config import get_settings
-from app.db.transaction import transacao
 from app.integrations.MercadoPago.geteway import MercadoPagoGateway
 from app.models.order import OrderStatus
 from app.models.payment import Payment

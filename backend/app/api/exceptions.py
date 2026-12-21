@@ -1,7 +1,7 @@
 """Handlers de exceção da API (adapter de entrega).
 
 Este módulo é o único lugar que traduz erro de domínio em status HTTP.
-A definição das exceções (sem HTTP, sem FastAPI) vive em ``app.api.domain``;
+A definição das exceções (sem HTTP, sem FastAPI) vive em ``app.domain.exceptions``;
 o mapeamento domínio -> status vive em ``app.api.error_mapping``.
 """
 
@@ -12,8 +12,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from slowapi.errors import RateLimitExceeded
 
-from app.api import domain as d
 from app.api.error_mapping import status as status_of
+from app.domain import exceptions as d
 
 logger = logging.getLogger(__name__)
 

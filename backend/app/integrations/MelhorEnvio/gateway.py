@@ -2,11 +2,11 @@ import logging
 
 import httpx
 
-from app.api.domain import (
+from app.core.config import get_settings
+from app.domain.exceptions import (
     IntegrationRejectedError,
     IntegrationUnavailableError,
 )
-from app.core.config import get_settings
 
 settings = get_settings()
 

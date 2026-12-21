@@ -3,7 +3,7 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from app.api.domain import ForbiddenException, NotFoundException
+from app.domain.exceptions import ForbiddenException, NotFoundException
 
 PREFIX = "/api/v1/orders"
 

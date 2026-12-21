@@ -1,4 +1,4 @@
-from app.api import domain as d
+from app.domain import exceptions as d
 
 HTTP_STATUS = {
     d.BadRequestException: 400,

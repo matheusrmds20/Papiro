@@ -3,7 +3,7 @@ from unittest.mock import Mock, patch
 import pytest
 from helpers import address_payload, assert_error, assert_validation_error
 
-from app.api.domain import (
+from app.domain.exceptions import (
     ConflictException,
     ForbiddenException,
     NotFoundException,

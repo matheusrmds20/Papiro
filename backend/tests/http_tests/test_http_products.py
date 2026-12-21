@@ -3,7 +3,7 @@ from unittest.mock import Mock, patch
 import pytest
 from helpers import assert_error, assert_validation_error, product_payload
 
-from app.api.domain import (
+from app.domain.exceptions import (
     CategoryNotFoundException,
     ConflictException,
     InsufficientPermissionException,

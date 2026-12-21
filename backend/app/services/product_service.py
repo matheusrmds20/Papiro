@@ -1,4 +1,4 @@
-from app.api.domain import (
+from app.domain.exceptions import (
     CategoryNotFoundException,
     DuplicateProductException,
     InsufficientPermissionException,

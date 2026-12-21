@@ -1,14 +1,14 @@
 from sqlalchemy.orm import Session
 
-from app.api.domain import (
+from app.core.security import hash_password, verify_password
+from app.db.transaction import transacao
+from app.domain.exceptions import (
     BadRequestException,
     EmailAlreadyExistsException,
     ForbiddenException,
     InsufficientPermissionException,
     UserNotFoundException,
 )
-from app.core.security import hash_password, verify_password
-from app.db.transaction import transacao
 from app.models.user import User, UserRole
 from app.repositories.refresh_token_repo import RefreshTokenRepository
 from app.repositories.user_repo import UserRepository

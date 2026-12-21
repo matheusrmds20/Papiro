@@ -4,7 +4,7 @@ from unittest.mock import Mock, patch
 import pytest
 from helpers import CREATED_AT, assert_error
 
-from app.api.domain import CouponNotAssignedException
+from app.domain.exceptions import CouponNotAssignedException
 from app.models.user import UserRole
 
 PREFIX = "/api/v1/user-coupons"

@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from app.api.domain import (
+from app.domain.exceptions import (
     AddressForbiddenException,
     AddressNotFoundException,
     BadRequestException,
@@ -15,6 +15,12 @@ from app.api.domain import (
     ProductNotFoundException,
     UserNotFoundException,
 )
+from app.domain.pricing import (
+    Desconto,
+    calcular_totais,
+    preco_com_desconto_produto,
+    to_decimal,
+)
 from app.models.order import Order, OrderStatus
 from app.repositories.address_repo import AddressRepository
 from app.repositories.cart_repo import CartRepository
@@ -25,7 +31,6 @@ from app.repositories.product_repo import ProductRepository
 from app.repositories.user_coupon_repo import UserCouponRepository
 from app.repositories.user_repo import UserRepository
 from app.services.order_state_machine import assert_client_transition
-from app.services.pricing import calcular_totais, preco_com_desconto_produto
 from app.utils.email import build_order_details, send_order_confirmation_email
 
 
@@ -159,7 +164,32 @@ class OrderService:
 
     def _calculate_totals(self, items, coupon=None):
 
-        return calcular_totais(items, coupon=coupon, shipping_cost=0)
+        return calcular_totais(
+            items,
+            desconto=self._desconto_do_cupom(coupon),
+            shipping_cost=0,
+        )
+
+    @staticmethod
+    def _desconto_do_cupom(coupon) -> Desconto | None:
+        """Único ponto do fluxo de preço que lê o Coupon do ORM."""
+        if coupon is None:
+            return None
+        return Desconto(
+            code=coupon.code,
+            tipo=str(getattr(coupon.discount_type, "value", coupon.discount_type)),
+            valor=to_decimal(coupon.discount_value),
+            minimo_compra=(
+                to_decimal(coupon.min_purchase)
+                if coupon.min_purchase is not None
+                else None
+            ),
+            teto=(
+                to_decimal(coupon.max_discount)
+                if coupon.max_discount is not None
+                else None
+            ),
+        )
 
 
 
@@ -247,7 +277,9 @@ class OrderService:
 
 
             subtotal, discount_amount, shipping_cost, total = calcular_totais(
-                itens_validados, coupon=coupon, shipping_cost=0
+                itens_validados,
+                desconto=self._desconto_do_cupom(coupon),
+                shipping_cost=0,
             )
 
 

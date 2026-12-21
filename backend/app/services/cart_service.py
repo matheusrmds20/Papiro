@@ -1,6 +1,6 @@
 from sqlalchemy.exc import IntegrityError
 
-from app.api.domain import (
+from app.domain.exceptions import (
     CartAlreadyExistsException,
     CartItemNotFoundException,
     CartNotFoundException,

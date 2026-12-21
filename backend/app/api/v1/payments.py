@@ -12,12 +12,12 @@ from sqlalchemy.orm import Session
 from starlette.concurrency import run_in_threadpool
 
 from app.api.deps import get_current_user, get_db
-from app.api.domain import (
+from app.api.limiter import limiter
+from app.core.config import get_settings
+from app.domain.exceptions import (
     DomainException,
     IntegrationUnavailableError,
 )
-from app.api.limiter import limiter
-from app.core.config import get_settings
 from app.models.user import User
 from app.schemas.common import Page
 from app.schemas.payment import (

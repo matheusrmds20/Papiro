@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 from sqlalchemy import func
 from sqlalchemy.orm import Session, joinedload
 
-from app.api.domain import (
+from app.domain.exceptions import (
     InvalidStateTransitionException,
     OrderNotFoundException,
 )

@@ -4,7 +4,7 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from app.api.domain import (
+from app.domain.exceptions import (
     BadRequestException,
     ForbiddenException,
     OrderNotFoundException,

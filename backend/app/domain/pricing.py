@@ -1,5 +1,7 @@
-
+from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
+
+from app.domain.exceptions import InvalidCouponException
 
 # Quantizador para centavos: 2 casas, arredondamento comercial.
 CENTAVO = Decimal("0.01")
@@ -20,34 +22,45 @@ def quantize(valor: Decimal) -> Decimal:
     return valor.quantize(CENTAVO, rounding=ROUND_HALF_UP)
 
 
-def calcular_desconto(subtotal: Decimal, coupon) -> Decimal:
+@dataclass(frozen=True)
+class Desconto:
+    """Valor de desconto já materializado, sem referência a ORM.
 
-    if coupon is None:
+    O pricing só conhece estes campos. Quem carrega o ``Coupon`` do banco
+    (OrderService) converte para ``Desconto`` antes de chamar as funções.
+    """
+
+    code: str
+    tipo: str  # "percentage" | "fixed"
+    valor: Decimal
+    minimo_compra: Decimal | None = None
+    teto: Decimal | None = None
+
+
+def calcular_desconto(subtotal: Decimal, desconto: Desconto | None) -> Decimal:
+
+    if desconto is None:
         return Decimal("0")
 
-    tipo = getattr(coupon, "discount_type", None)
-
-    if tipo == "percentage" or getattr(tipo, "value", None) == "percentage":
-        desconto = subtotal * (to_decimal(coupon.discount_value) / Decimal("100"))
+    if desconto.tipo == "percentage":
+        valor = subtotal * (desconto.valor / Decimal("100"))
     else:
-        desconto = to_decimal(coupon.discount_value)
+        valor = desconto.valor
 
-    if coupon.max_discount is not None:
-        desconto = min(desconto, to_decimal(coupon.max_discount))
+    if desconto.teto is not None:
+        valor = min(valor, desconto.teto)
 
-    if desconto < 0:
-        desconto = Decimal("0")
+    if valor < 0:
+        valor = Decimal("0")
 
-    return quantize(min(desconto, subtotal))
+    return quantize(min(valor, subtotal))
 
 
 def calcular_totais(
     itens,
-    coupon=None,
+    desconto: Desconto | None = None,
     shipping_cost=0,
 ):
-
-    from app.api.domain import InvalidCouponException
 
     subtotal = Decimal("0")
     for item in itens:
@@ -56,22 +69,22 @@ def calcular_totais(
         subtotal += preco * quantidade
     subtotal = quantize(subtotal)
 
-    if coupon is not None:
-        minimo = to_decimal(coupon.min_purchase)
-        if subtotal < minimo:
+    if desconto is not None:
+        minimo = desconto.minimo_compra
+        if minimo is not None and subtotal < minimo:
             raise InvalidCouponException(
-                f"O cupom '{coupon.code}' exige uma compra mínima "
-                f"de {coupon.min_purchase}."
+                f"O cupom '{desconto.code}' exige uma compra mínima "
+                f"de {minimo}."
             )
 
-    desconto = calcular_desconto(subtotal, coupon)
+    valor_desconto = calcular_desconto(subtotal, desconto)
     frete = quantize(to_decimal(shipping_cost))
 
-    total = quantize(subtotal - desconto + frete)
+    total = quantize(subtotal - valor_desconto + frete)
 
     return (
         float(subtotal),
-        float(desconto),
+        float(valor_desconto),
         float(frete),
         float(total),
     )
@@ -82,6 +95,7 @@ def _get(item, campo):
     if isinstance(item, dict):
         return item.get(campo)
     return getattr(item, campo, None)
+
 
 def preco_com_desconto_produto(preco_base: Decimal, discount_pct: int | None) -> Decimal:
     """Calcula o preço final do produto aplicando o percentual de desconto se houver."""

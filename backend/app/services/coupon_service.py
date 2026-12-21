@@ -1,4 +1,4 @@
-from app.api.domain import (
+from app.domain.exceptions import (
     ConflictException,
     CouponNotFoundException,
     ProductNotFoundException,
