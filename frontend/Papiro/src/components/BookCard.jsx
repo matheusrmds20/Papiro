@@ -47,8 +47,8 @@ export default function BookCard({
  </div>
  </a>
 
- <div className="mt-5 flex flex-1 flex-col">
- <h3 className="font-display text-xl font-normal leading-snug text-coffee">
+ <div className="mt-3 flex flex-1 flex-col sm:mt-5">
+ <h3 className="font-display text-base font-normal leading-snug text-coffee sm:text-xl">
  <a
  href="#"
  onClick={(event) => {
@@ -61,12 +61,12 @@ export default function BookCard({
  </a>
  </h3>
 
- <p className="mt-1.5 font-body text-xs font-medium uppercase tracking-[0.14em] text-coffee-soft">
+ <p className="mt-1 truncate font-body text-2xs font-medium uppercase tracking-[0.12em] text-coffee-soft sm:mt-1.5 sm:text-xs sm:tracking-[0.14em]">
  {author}
  </p>
 
- <p className="mt-3.5 flex items-baseline gap-3">
- <span className="font-body text-base font-semibold text-forest">
+ <p className="mt-2 flex items-baseline gap-2 sm:mt-3.5 sm:gap-3">
+ <span className="font-body text-sm font-semibold text-forest sm:text-base">
  {price}
  </span>
  {oldPrice && (
