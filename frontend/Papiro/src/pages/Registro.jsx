@@ -93,7 +93,7 @@ export default function Registro() {
   }
 
   return (
-    <main className="flex flex-col items-center px-5 py-6 sm:py-8">
+    <main className="flex flex-col items-center px-3 py-4 sm:px-5 sm:py-6 md:py-8">
       {/* Folha de papel */}
       <section className="relative w-full max-w-[920px] rounded-md bg-cream-soft shadow-float ring-1 ring-line">
         <div
@@ -101,21 +101,21 @@ export default function Registro() {
             transicionando ? 'opacity-0 translate-y-1' : 'opacity-100 translate-y-0'
           }`}
         >
-          <div className="flex flex-col items-center justify-start px-8 pb-10 pt-10 text-center sm:px-12 sm:pt-12 md:border-r md:border-line md:pt-14 animate-ink-fade">
+          <div className="flex flex-col items-center justify-start px-5 pb-6 pt-7 text-center sm:px-12 sm:pb-10 sm:pt-12 md:border-r md:border-line md:pt-14 animate-ink-fade">
             <header>
               <p className="label-caps text-gold">Criar conta</p>
 
-              <h1 className="mt-4 font-display text-3xl leading-[1.1] font-normal tracking-[-0.01em] text-coffee sm:text-4xl">
+              <h1 className="mt-3 font-display text-2xl leading-[1.1] font-normal tracking-[-0.01em] text-coffee sm:mt-4 sm:text-4xl">
                 Sua primeira página
               </h1>
 
-              <p className="mx-auto mt-5 max-w-[21rem] font-body text-sm font-normal leading-relaxed text-coffee-soft">
+              <p className="mx-auto mt-3 max-w-[21rem] font-body text-sm font-normal leading-relaxed text-coffee-soft sm:mt-5">
                 Cada estante começa com um livro. A sua começa aqui.
               </p>
             </header>
           </div>
 
-          <div className="px-8 pb-12 pt-8 sm:px-12 sm:pb-14 sm:pt-10">
+          <div className="px-5 pb-8 pt-5 sm:px-12 sm:pb-14 sm:pt-10">
             {erro && !erro.details && (
               <div
                 role="alert"
@@ -137,7 +137,7 @@ export default function Registro() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="flex flex-col gap-6"
+              className="flex flex-col gap-5 sm:gap-6"
             >
               <div className="animate-ink-stagger-1">
                 <Field label="Nome completo" id="full_name" error={erros.full_name || erroDoCampo('full_name')}>
@@ -151,7 +151,7 @@ export default function Registro() {
                     value={form.full_name}
                     onChange={handleChange}
                     required
-                    className="w-full bg-transparent focus-visible:outline-offset-[-2px] pb-2 font-display text-lg text-coffee placeholder:text-coffee-faint/70 focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                    className="w-full bg-transparent focus-visible:outline-offset-[-2px] pb-2 font-display text-base text-coffee placeholder:text-coffee-faint/70 focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest sm:text-lg"
                   />
                 </Field>
               </div>
@@ -168,7 +168,7 @@ export default function Registro() {
                     value={form.email}
                     onChange={handleChange}
                     required
-                    className="w-full bg-transparent focus-visible:outline-offset-[-2px] pb-2 font-display text-lg text-coffee placeholder:text-coffee-faint/70 focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                    className="w-full bg-transparent focus-visible:outline-offset-[-2px] pb-2 font-display text-base text-coffee placeholder:text-coffee-faint/70 focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest sm:text-lg"
                   />
                 </Field>
               </div>
@@ -244,7 +244,7 @@ export default function Registro() {
                   type="submit"
                   data-testid="btn-registrar"
                   disabled={enviando || sucesso}
-                  className="mt-2 w-full rounded-sm bg-gold-cta py-4 font-body text-xs font-semibold uppercase tracking-[0.28em] text-forest shadow-md transition-[background-color,box-shadow] duration-150 ease-[var(--ease-cozy)] hover:bg-caramel hover:shadow-lg focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-60"
+                  className="mt-2 w-full rounded-sm bg-gold-cta py-3.5 font-body text-xs font-semibold uppercase tracking-[0.22em] text-forest sm:py-4 sm:tracking-[0.28em] shadow-md transition-[background-color,box-shadow] duration-150 ease-[var(--ease-cozy)] hover:bg-caramel hover:shadow-lg focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {sucesso ? 'Conta criada' : enviando ? 'Criando…' : 'Criar conta'}
                 </button>
@@ -263,7 +263,7 @@ export default function Registro() {
                 </TextLink>
               </p>
               {/* Floreio da pena */}
-              <div className="mt-12 flex justify-center text-coffee/60">
+              <div className="mt-6 flex justify-center text-coffee/60 sm:mt-12">
                 <Quill className="w-[86px] sm:w-[100px]" />
               </div>
             </div>
@@ -271,7 +271,7 @@ export default function Registro() {
         </div>
       </section>
 
-      <footer className="mt-10 text-center">
+      <footer className="mt-6 text-center sm:mt-10">
         <p className="font-display text-base font-medium italic text-coffee-faint">
           Papiro &mdash; livros para dias lentos
         </p>
