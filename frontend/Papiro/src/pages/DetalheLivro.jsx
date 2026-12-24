@@ -314,23 +314,23 @@ export default function DetalheLivro() {
 
   return (
     <main className="bg-cream-deep">
-      <div className="mx-auto max-w-[1400px] px-5 pt-7 sm:px-8">
+      <div className="mx-auto max-w-[1400px] px-4 pt-4 pb-20 sm:px-8 sm:pb-0 sm:pt-7">
         {/* Topo: galeria + informações */}
-        <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
+        <div className="grid items-start gap-5 sm:gap-10 lg:grid-cols-2 lg:gap-14">
           <GaleriaLivro imagens={produto.imagens} titulo={produto.titulo} />
 
           <div>
-            <h1 className="font-display text-3xl leading-[1.1] font-normal tracking-[-0.01em] text-coffee sm:text-4xl">
+            <h1 className="font-display text-2xl leading-[1.1] font-normal tracking-[-0.01em] text-coffee sm:text-4xl">
               {produto.titulo}
             </h1>
 
-            <p className="mt-3 font-body text-base font-medium text-coffee-soft">
+            <p className="mt-2 font-body text-sm font-medium text-coffee-soft sm:mt-3 sm:text-base">
               por{' '}
               <span className="text-coffee font-semibold">{produto.autor}</span>{' '}
               (Autor)
             </p>
 
-            <div className="mt-3.5 flex flex-wrap items-center gap-3">
+            <div className="mt-2.5 flex flex-wrap items-center gap-2 sm:mt-3.5 sm:gap-3">
               <Estrelas nota={produto.nota} />
               <span className="font-body text-xs font-medium text-coffee-soft">
                 {produto.nota} ({produto.totalAvaliacoes.toLocaleString('pt-BR')}{' '}
@@ -344,11 +344,11 @@ export default function DetalheLivro() {
               </a>
             </div>
 
-            <p className="mt-6 max-w-[38rem] font-body text-sm font-normal leading-relaxed text-coffee-soft">
+            <p className="mt-4 max-w-[38rem] font-body text-sm font-normal leading-relaxed text-coffee-soft sm:mt-6">
               {produto.subtitulo}
             </p>
 
-            <div className="mt-8 rounded-md border border-line bg-cream-soft p-6 sm:p-7">
+            <div className="mt-4 rounded-md border border-line bg-cream-soft p-4 sm:mt-8 sm:p-7">
               <PainelCompra
                 preco={formatarPreco(produto.preco)}
                 precoAntigo={
@@ -367,7 +367,7 @@ export default function DetalheLivro() {
         </div>
 
         {/* Seções retráteis */}
-        <div id="avaliacoes" className="mt-16 border-b border-line">
+        <div id="avaliacoes" className="mt-8 border-b border-line sm:mt-16">
           <DetalhesLivro
             descricao={produto.descricao}
             ficha={produto}
