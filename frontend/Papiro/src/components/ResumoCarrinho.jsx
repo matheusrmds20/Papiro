@@ -5,12 +5,12 @@ export default function ResumoCarrinho({ subtotal, total, formatarPreco }) {
  const navigate = useNavigate()
 
  return (
- <aside className="rounded-md border border-line bg-cream-soft p-7 lg:sticky lg:top-24">
- <h2 className="font-display text-2xl font-normal text-coffee">
+ <aside className="rounded-md border border-line bg-cream-soft p-4 sm:p-7 lg:sticky lg:top-24">
+ <h2 className="font-display text-xl font-normal text-coffee sm:text-2xl">
  Resumo da sacola
  </h2>
 
- <dl className="mt-7 flex flex-col gap-4">
+ <dl className="mt-4 flex flex-col gap-3 sm:mt-7 sm:gap-4">
  <div className="border-t border-line pt-4">
  <div className="flex items-baseline justify-between gap-4">
  <dt className="font-body text-base font-semibold text-coffee">
@@ -26,7 +26,7 @@ export default function ResumoCarrinho({ subtotal, total, formatarPreco }) {
  <button
  type="button"
  onClick={() => navigate('/checkout')}
- className="anel-foco-claro mt-7 w-full rounded-sm bg-forest py-4 font-body text-xs font-semibold uppercase tracking-[0.2em] text-cream-soft shadow-md transition-colors duration-150 ease-[var(--ease-cozy)] hover:bg-forest-soft hover:shadow-lg "
+ className="anel-foco-claro mt-5 w-full rounded-sm bg-forest py-4 font-body text-xs font-semibold uppercase tracking-[0.2em] text-cream-soft shadow-md transition-colors duration-150 ease-[var(--ease-cozy)] hover:bg-forest-soft hover:shadow-lg sm:mt-7"
  >
  Finalizar compra
  </button>
