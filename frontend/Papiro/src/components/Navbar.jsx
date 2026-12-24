@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import {
  BagIcon,
  CloseIcon,
+ MenuIcon,
  SearchIcon,
  UserIcon,
 } from './Icons'
@@ -20,6 +21,7 @@ export default function Navbar({ simples = false }) {
  const [searchOpen, setSearchOpen] = useState(false)
  const [scrolled, setScrolled] = useState(false)
  const [contaOpen, setContaOpen] = useState(false)
+ const [menuOpen, setMenuOpen] = useState(false)
  const [buscaInput, setBuscaInput] = useState('')
 
  const { usuario, autenticado, logout } = useAuth()
@@ -107,8 +109,18 @@ export default function Navbar({ simples = false }) {
  }`}
  >
  <nav className="mx-auto grid h-[74px] max-w-[1400px] grid-cols-2 items-center px-5 sm:px-8 md:grid-cols-[1fr_minmax(0,680px)_1fr] md:gap-6">
-        {/* Esquerda — logotipo */}
-        <div className="flex items-center justify-start">
+        {/* Esquerda — logotipo (e menu móvel, só no mobile) */}
+        <div className="flex items-center justify-start gap-2">
+          <button
+            type="button"
+            data-testid="navbar-menu"
+            onClick={() => setMenuOpen((aberto) => !aberto)}
+            aria-label="Abrir menu de navegação"
+            aria-expanded={menuOpen}
+            className="grid h-10 w-10 place-items-center rounded-sm text-coffee transition-colors duration-150 hover:text-gold md:hidden"
+          >
+            <MenuIcon className="h-5 w-5" />
+          </button>
           <a
             href="/"
             onClick={(event) => {
@@ -257,6 +269,36 @@ export default function Navbar({ simples = false }) {
           </button>
         </div>
       </nav>
+
+ {/* Menu de navegação em drawer — só no mobile, mantém o desktop intacto. */}
+ {menuOpen && (
+ <nav
+ aria-label="Navegação principal"
+ className="border-t border-line bg-cream-soft md:hidden"
+ >
+ <ul className="px-5 py-3">
+ {[
+ { rotulo: 'Acervo', destino: '/acervo' },
+ { rotulo: 'Mais vendidos', destino: '/mais-vendidos' },
+ { rotulo: 'Sobre nós', destino: '/sobre' },
+ { rotulo: 'Minha conta', destino: '/minhaconta' },
+ ].map((item) => (
+ <li key={item.destino}>
+ <button
+ type="button"
+ onClick={() => {
+ setMenuOpen(false)
+ navigate(item.destino)
+ }}
+ className="flex w-full items-center justify-between rounded-sm px-3 py-3 text-left font-body text-sm font-medium text-coffee transition-colors duration-150 hover:bg-cream-tint hover:text-gold"
+ >
+ {item.rotulo}
+ </button>
+ </li>
+ ))}
+ </ul>
+ </nav>
+ )}
 
  {/* Busca expansível — só no mobile. No desktop o campo já vive no header,
  então ter os dois seria dois `role="search"` na mesma página. */}
