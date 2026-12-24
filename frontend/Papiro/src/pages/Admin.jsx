@@ -982,7 +982,7 @@ export default function Admin() {
       {/* Conteúdo Principal */}
       <main className="flex-1 flex flex-col min-w-0">
         {/* Barra superior */}
-        <header className="border-b border-line bg-cream-soft/80 backdrop-blur px-6 sm:px-10 py-5 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-30">
+        <header className="border-b border-line bg-cream-soft/80 backdrop-blur px-4 sm:px-10 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-3 sm:gap-4 sticky top-0 z-30">
           <div>
             <div className="flex items-center gap-2">
               <span className="label-caps text-gold">Painel Administrativo</span>
@@ -997,7 +997,7 @@ export default function Admin() {
                 {abaAtiva === 'newsletter' && 'Inscritos da Carta do Livreiro'}
               </span>
             </div>
-            <h2 className="font-display text-2xl font-bold text-coffee mt-0.5">
+            <h2 className="font-display text-xl font-bold text-coffee mt-0.5 sm:text-2xl">
               {abaAtiva === 'visao-geral' && 'Panorama Editorial'}
               {abaAtiva === 'acervo' && 'Acervo de Obras'}
               {abaAtiva === 'pedidos' && 'Controle de Pedidos'}
@@ -1108,7 +1108,7 @@ export default function Admin() {
         </div>
 
         {/* Corpo do Painel */}
-        <div className="p-6 sm:p-10 space-y-8 max-w-[1400px]">
+        <div className="p-4 sm:p-10 space-y-6 sm:space-y-8 max-w-[1400px]">
           {erroAviso && (
             <div className="p-4 bg-amber-50 border border-amber-300 text-amber-900 rounded text-xs flex justify-between items-center">
               <span>{erroAviso}</span>
@@ -1128,7 +1128,7 @@ export default function Admin() {
                       Consolidado
                     </span>
                   </div>
-                  <p className="font-display text-3xl font-bold text-coffee mt-2">
+                  <p className="font-display text-2xl font-bold text-coffee mt-2 sm:text-3xl">
                     R$ {Number(faturamento).toFixed(2).replace('.', ',')}
                   </p>
                   <p className="font-body text-xs text-coffee-soft mt-1">
@@ -1143,7 +1143,7 @@ export default function Admin() {
                       {pedidosPendentesCount} na fila
                     </span>
                   </div>
-                  <p className="font-display text-3xl font-bold text-coffee mt-2">
+                  <p className="font-display text-2xl font-bold text-coffee mt-2 sm:text-3xl">
                     {pedidosPendentesCount}
                   </p>
                   <p className="font-body text-xs text-coffee-soft mt-1">
@@ -1158,7 +1158,7 @@ export default function Admin() {
                       Catálogo
                     </span>
                   </div>
-                  <p className="font-display text-3xl font-bold text-coffee mt-2">
+                  <p className="font-display text-2xl font-bold text-coffee mt-2 sm:text-3xl">
                     {totalObrasCount} obras
                   </p>
                   <p className="font-body text-xs text-coffee-soft mt-1">
@@ -1173,7 +1173,7 @@ export default function Admin() {
                       Média
                     </span>
                   </div>
-                  <p className="font-display text-3xl font-bold text-coffee mt-2">
+                  <p className="font-display text-2xl font-bold text-coffee mt-2 sm:text-3xl">
                     R$ {Number(ticketMedio).toFixed(2).replace('.', ',')}
                   </p>
                   <p className="font-body text-xs text-coffee-soft mt-1">
@@ -1274,7 +1274,7 @@ export default function Admin() {
           {/* ===================== ABA: ACERVO ===================== */}
           {abaAtiva === 'acervo' && (
             <section className="bg-cream-soft rounded-sm border border-line shadow-sm overflow-hidden">
-              <div className="p-6 border-b border-line flex flex-wrap justify-between items-center gap-4">
+              <div className="p-4 sm:p-6 border-b border-line flex flex-wrap justify-between items-center gap-3 sm:gap-4">
                 <div>
                   <h3 className="font-display text-xl font-bold text-coffee">
                     Catálogo de Obras & Exemplares
@@ -1463,7 +1463,7 @@ export default function Admin() {
           {/* ===================== ABA: GESTÃO DE USUÁRIOS (CRUD) ===================== */}
           {abaAtiva === 'clientes' && (
             <section className="bg-cream-soft rounded-sm border border-line shadow-sm overflow-hidden">
-              <div className="p-6 border-b border-line flex flex-wrap justify-between items-center gap-4">
+              <div className="p-4 sm:p-6 border-b border-line flex flex-wrap justify-between items-center gap-3 sm:gap-4">
                 <div>
                   <h3 className="font-display text-xl font-bold text-coffee">
                     Gestão de Leitores & Usuários
@@ -1632,7 +1632,7 @@ export default function Admin() {
           {/* ===================== ABA: DESCONTOS & CUPONS ===================== */}
           {abaAtiva === 'descontos' && (
             <section className="bg-cream-soft rounded-sm border border-line shadow-sm overflow-hidden">
-              <div className="p-6 border-b border-line flex flex-wrap justify-between items-center gap-4">
+              <div className="p-4 sm:p-6 border-b border-line flex flex-wrap justify-between items-center gap-3 sm:gap-4">
                 <div>
                   <h3 className="font-display text-xl font-bold text-coffee">
                     Cupons de Desconto
@@ -1749,7 +1749,7 @@ export default function Admin() {
           {/* ===================== ABA: CATEGORIAS ===================== */}
           {abaAtiva === 'categorias' && (
             <section className="bg-cream-soft rounded-sm border border-line shadow-sm overflow-hidden">
-              <div className="p-6 border-b border-line flex flex-wrap justify-between items-center gap-4">
+              <div className="p-4 sm:p-6 border-b border-line flex flex-wrap justify-between items-center gap-3 sm:gap-4">
                 <div>
                   <h3 className="font-display text-xl font-bold text-coffee">
                     Categorias do Acervo
@@ -1832,7 +1832,7 @@ export default function Admin() {
           )}
           {abaAtiva === 'newsletter' && (
             <section className="bg-cream-soft rounded-sm border border-line shadow-sm overflow-hidden">
-              <div className="p-6 border-b border-line flex flex-wrap justify-between items-center gap-4">
+              <div className="p-4 sm:p-6 border-b border-line flex flex-wrap justify-between items-center gap-3 sm:gap-4">
                 <div>
                   <h3 className="font-display text-xl font-bold text-coffee">
                     Inscritos da Carta do Livreiro
