@@ -35,7 +35,7 @@ export default function SlidePromocoes({ ofertas = [], carregando = false }) {
  }
 
  return (
- <section id="promocoes" className="bg-cream-soft py-16 sm:py-24">
+ <section id="promocoes" className="bg-cream-soft py-8 sm:py-24">
  <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
  {/* Cabeçalho com título e controles do Slider */}
  <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -49,7 +49,7 @@ export default function SlidePromocoes({ ofertas = [], carregando = false }) {
  </span>
  </div>
 
- <h2 className="mt-3 font-display text-3xl font-normal leading-tight tracking-[-0.01em] text-forest sm:text-4xl">
+ <h2 className="mt-2 font-display text-2xl font-normal leading-tight tracking-[-0.01em] text-forest sm:mt-3 sm:text-4xl">
  Promoções da Semana
  </h2>
 

@@ -51,23 +51,23 @@ export default function LivrosDestaque({
  }, [livros, filtroAtivo, nomeDaCategoria])
 
  return (
- <section id="destaques" className="bg-cream-deep py-16 sm:py-24">
+ <section id="destaques" className="bg-cream-deep py-8 sm:py-24">
  <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
  {/* Cabeçalho da seção */}
  <div className="flex flex-col items-center text-center">
  <p className="label-caps text-caramel-dark">Seleção da Editora</p>
 
- <h2 className="mt-3 font-display text-3xl font-normal leading-tight tracking-[-0.01em] text-forest sm:text-4xl">
+ <h2 className="mt-2 font-display text-2xl font-normal leading-tight tracking-[-0.01em] text-forest sm:mt-3 sm:text-4xl">
  Livros em Destaque
  </h2>
 
- <p className="mt-4 max-w-[36rem] font-body text-sm font-normal leading-relaxed text-coffee-soft sm:text-base">
+ <p className="mt-2 max-w-[36rem] font-body text-sm font-normal leading-relaxed text-coffee-soft sm:mt-4 sm:text-base">
  Obras cuidadosamente selecionadas pela nossa curadoria para inspirar, encantar e transformar seus momentos de leitura.
  </p>
 
  {/* Filtros de categoria (dinâmicos) */}
  {filtros.length > 1 && (
- <div className="mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+ <div className="-mx-5 mt-4 flex w-[calc(100%+2.5rem)] items-center gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:mt-8 sm:w-auto sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:pb-0 sm:gap-3 [&::-webkit-scrollbar]:hidden">
  {filtros.map((cat) => {
  const ativo = filtroAtivo === cat
  return (
@@ -75,7 +75,7 @@ export default function LivrosDestaque({
  key={cat}
  type="button"
  onClick={() => setCategoriaAtiva(cat)}
- className={`rounded-sm px-5 py-2.5 font-body text-xs font-semibold tracking-wider uppercase transition-[color,background-color,border-color,box-shadow] duration-150 ${
+ className={`shrink-0 rounded-full border px-4 py-2 font-body text-2xs font-semibold tracking-wider uppercase transition-[color,background-color,border-color,box-shadow] duration-150 sm:rounded-sm sm:px-5 sm:py-2.5 sm:text-xs ${
  ativo
  ? 'bg-forest text-cream-soft shadow-sm'
  : 'border border-line-strong bg-cream-soft text-coffee-soft hover:border-forest hover:text-forest'
@@ -93,15 +93,15 @@ export default function LivrosDestaque({
  <div
  role="status"
  aria-busy={carregando}
- className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4"
+ className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 sm:mt-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4"
  >
  {carregando &&
  Array.from({ length: 4 }).map((_, i) => (
  <div key={`skeleton-${i}`} className="flex flex-col">
  <div className="aspect-[3/4] animate-pulse rounded-md bg-line/60" />
- <div className="mt-5 h-6 w-4/5 animate-pulse rounded-sm bg-line/60" />
+ <div className="mt-3 h-5 w-4/5 animate-pulse rounded-sm bg-line/60 sm:mt-5 sm:h-6" />
  <div className="mt-2 h-3 w-2/5 animate-pulse rounded-sm bg-line/50" />
- <div className="mt-4 h-5 w-1/3 animate-pulse rounded-sm bg-line/60" />
+ <div className="mt-3 h-5 w-1/3 animate-pulse rounded-sm bg-line/60 sm:mt-4" />
  </div>
  ))}
 
@@ -152,7 +152,7 @@ export default function LivrosDestaque({
 
  {/* Rodapé da seção com botão de ação */}
  {!carregando && livros.length > 0 && (
- <div className="mt-14 text-center">
+ <div className="mt-8 text-center sm:mt-14">
  <button
  type="button"
  onClick={() => navigate('/acervo')}

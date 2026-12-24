@@ -31,7 +31,7 @@ export default function Newsletter() {
  return (
  <section
  id="carta-do-livreiro"
- className="relative isolate overflow-hidden bg-gradient-to-b from-[#6e431d] via-[#8c5727] to-[#4e2d11] py-20 text-cream-soft sm:py-28"
+ className="relative isolate overflow-hidden bg-gradient-to-b from-[#6e431d] via-[#8c5727] to-[#4e2d11] py-10 text-cream-soft sm:py-28"
  >
  {/* Elementos decorativos de fundo */}
  <div className="pointer-events-none absolute -left-16 -top-16 opacity-10">
@@ -49,7 +49,7 @@ export default function Newsletter() {
  <Quill width={280} />
  </div>
 
- <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+ <div className="grid gap-6 sm:gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
  {/* Lado Esquerdo — O Conceito da Carta */}
  <div className="lg:col-span-7">
  {/* Selo Postal e Rótulo */}
@@ -62,7 +62,7 @@ export default function Newsletter() {
  </span>
  </div>
 
- <h2 className="mt-4 font-display text-3xl font-light leading-tight tracking-[-0.01em] text-forest sm:text-4xl">
+ <h2 className="mt-3 font-display text-2xl font-light leading-tight tracking-[-0.01em] text-forest sm:mt-4 sm:text-4xl">
  Carta do Livreiro
  </h2>
 

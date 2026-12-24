@@ -20,13 +20,13 @@ export default function ProximaLeitura({ colecoes = [], carregando = false }) {
   const visiveis = colecoes.slice(0, LIMITE_COLECOES)
 
   return (
-    <section id="colecoes" className="bg-cream-soft py-16 sm:py-24">
+    <section id="colecoes" className="bg-cream-soft py-8 sm:py-24">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         {/* Cabeçalho */}
         <div className="text-center">
           <p className="label-caps text-caramel-dark">Por atmosfera & humor</p>
 
-          <h2 className="mt-3 font-display text-3xl font-normal leading-tight tracking-[-0.01em] text-forest sm:text-4xl">
+          <h2 className="mt-2 font-display text-2xl font-normal leading-tight tracking-[-0.01em] text-forest sm:mt-3 sm:text-4xl">
             Encontre sua próxima leitura
           </h2>
 
@@ -36,7 +36,7 @@ export default function ProximaLeitura({ colecoes = [], carregando = false }) {
         </div>
 
         {/* Grade de Coleções */}
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-6 grid grid-cols-2 gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-6 md:grid-cols-3 lg:grid-cols-5">
           {carregando &&
             Array.from({ length: LIMITE_COLECOES }).map((_, i) => (
               <div
@@ -105,7 +105,7 @@ export default function ProximaLeitura({ colecoes = [], carregando = false }) {
 
         {/* Estado vazio */}
         {!carregando && visiveis.length === 0 && (
-          <div className="mt-14 rounded-md border border-dashed border-line-strong bg-cream-deep/60 px-6 py-16 text-center">
+          <div className="mt-6 rounded-md border border-dashed border-line-strong bg-cream-deep/60 px-6 py-12 text-center sm:mt-14 sm:py-16">
             <p className="font-display text-2xl text-coffee">
               Nenhuma coleção disponível ainda
             </p>
