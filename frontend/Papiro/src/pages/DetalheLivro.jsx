@@ -37,6 +37,7 @@ export default function DetalheLivro() {
   const [wishlistItemId, setWishlistItemId] = useState(null)
   const [feedbackDesejos, setFeedbackDesejos] = useState(null)
   const [comprou, setComprou] = useState(false)
+  const [quantidade, setQuantidade] = useState(1)
 
   /** Carrega produto + avaliações. As avaliações nunca derrubam a página. */
   const carregar = useCallback(async () => {
@@ -128,15 +129,18 @@ export default function DetalheLivro() {
    */
   const adicionarASacola = useCallback(async () => {
     if (!produto) return
-    await adicionar({
-      id: produto.id,
-      titulo: produto.titulo,
-      autor: produto.autor,
-      preco: produto.preco,
-      imagem: produto.imagens[0] ?? '',
-      stockQty: produto.stockQty,
-    })
-  }, [adicionar, produto])
+    await adicionar(
+      {
+        id: produto.id,
+        titulo: produto.titulo,
+        autor: produto.autor,
+        preco: produto.preco,
+        imagem: produto.imagens[0] ?? '',
+        stockQty: produto.stockQty,
+      },
+      quantidade,
+    )
+  }, [adicionar, produto, quantidade])
 
   /** Adiciona ou remove o produto da wishlist (toggle). */
   const alternarDesejo = useCallback(async () => {
@@ -314,60 +318,102 @@ export default function DetalheLivro() {
 
   return (
     <main className="bg-cream-deep">
-      <div className="mx-auto max-w-[1400px] px-4 pt-4 pb-20 sm:px-8 sm:pb-0 sm:pt-7">
+      <div className="mx-auto max-w-[1400px] px-0 pt-0 pb-24 sm:px-8 sm:pb-0 sm:pt-7">
         {/* Topo: galeria + informações */}
-        <div className="grid items-start gap-5 sm:gap-10 lg:grid-cols-2 lg:gap-14">
-          <GaleriaLivro imagens={produto.imagens} titulo={produto.titulo} />
-
-          <div>
-            <h1 className="font-display text-2xl leading-[1.1] font-normal tracking-[-0.01em] text-coffee sm:text-4xl">
-              {produto.titulo}
-            </h1>
-
-            <p className="mt-2 font-body text-sm font-medium text-coffee-soft sm:mt-3 sm:text-base">
-              por{' '}
-              <span className="text-coffee font-semibold">{produto.autor}</span>{' '}
-              (Autor)
-            </p>
-
-            <div className="mt-2.5 flex flex-wrap items-center gap-2 sm:mt-3.5 sm:gap-3">
-              <Estrelas nota={produto.nota} />
-              <span className="font-body text-xs font-medium text-coffee-soft">
-                {produto.nota} ({produto.totalAvaliacoes.toLocaleString('pt-BR')}{' '}
-                avaliações)
-              </span>
-              <a
-                href="#avaliacoes"
-                className="font-body text-xs font-medium text-coffee transition-colors duration-150 hover:text-gold"
-              >
-                Ler avaliações
-              </a>
+        <div className="grid items-start gap-0 sm:gap-10 lg:grid-cols-2 lg:gap-14">
+          {/* Mobile: título vem ANTES da capa (leitura imediata) */}
+          <div className="order-1 px-3 pt-3 sm:order-2 sm:px-0 sm:pt-0" >
+            <div className="sm:hidden">
+              <h1 className="font-display text-lg leading-tight tracking-[-0.01em] text-coffee">
+                {produto.titulo}
+              </h1>
+              <p className="mt-0.5 font-body text-xs text-coffee-soft">
+                {produto.autor}
+              </p>
+              <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                <Estrelas nota={produto.nota} />
+                <span className="font-body text-[11px] text-coffee-faint">
+                  ({produto.totalAvaliacoes.toLocaleString('pt-BR')})
+                </span>
+              </div>
             </div>
 
-            <p className="mt-4 max-w-[38rem] font-body text-sm font-normal leading-relaxed text-coffee-soft sm:mt-6">
+            <div className="hidden sm:block">
+              <h1 className="font-display text-4xl leading-[1.1] font-normal tracking-[-0.01em] text-coffee">
+                {produto.titulo}
+              </h1>
+
+              <p className="mt-3 font-body text-base font-medium text-coffee-soft">
+                por{' '}
+                <span className="text-coffee font-semibold">{produto.autor}</span>{' '}
+                (Autor)
+              </p>
+
+              <div className="mt-3.5 flex flex-wrap items-center gap-3">
+                <Estrelas nota={produto.nota} />
+                <span className="font-body text-xs font-medium text-coffee-soft">
+                  {produto.nota} ({produto.totalAvaliacoes.toLocaleString('pt-BR')}{' '}
+                  avaliações)
+                </span>
+                <a
+                  href="#avaliacoes"
+                  className="font-body text-xs font-medium text-coffee transition-colors duration-150 hover:text-gold"
+                >
+                  Ler avaliações
+                </a>
+              </div>
+
+              <p className="mt-6 max-w-[38rem] font-body text-sm font-normal leading-relaxed text-coffee-soft">
+                {produto.subtitulo}
+              </p>
+
+              <div className="mt-8 rounded-md border border-line bg-cream-soft p-7">
+                <PainelCompra
+                  preco={formatarPreco(produto.preco)}
+                  precoAntigo={
+                    produto.precoAntigo ? formatarPreco(produto.precoAntigo) : null
+                  }
+                  desconto={produto.desconto}
+                  stockQty={produto.stockQty}
+                  onAdicionar={adicionarASacola}
+                  feedback={feedback}
+                  onAdicionarDesejos={alternarDesejo}
+                  nosDesejos={nosDesejos}
+                  feedbackDesejos={feedbackDesejos}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="order-2 px-3 sm:order-1 sm:px-0">
+            <GaleriaLivro imagens={produto.imagens} titulo={produto.titulo} />
+          </div>
+        </div>
+
+        {/* Mobile: preço + descrição + CTA fixo no rodapé */}
+        <div className="sm:hidden">
+          <div className="border-t border-line px-3 py-3">
+            <div className="flex items-baseline gap-2">
+              <span className="font-display text-xl text-forest">{formatarPreco(produto.preco)}</span>
+              {produto.precoAntigo && (
+                <span className="font-body text-xs text-coffee-faint line-through">
+                  {formatarPreco(produto.precoAntigo)}
+                </span>
+              )}
+              {produto.desconto && (
+                <span className="ml-auto rounded-sm bg-forest/10 px-1.5 py-0.5 font-body text-[10px] font-semibold text-forest">
+                  {produto.desconto}
+                </span>
+              )}
+            </div>
+            <p className="mt-2 font-body text-xs leading-relaxed text-coffee-soft">
               {produto.subtitulo}
             </p>
-
-            <div className="mt-4 rounded-md border border-line bg-cream-soft p-4 sm:mt-8 sm:p-7">
-              <PainelCompra
-                preco={formatarPreco(produto.preco)}
-                precoAntigo={
-                  produto.precoAntigo ? formatarPreco(produto.precoAntigo) : null
-                }
-                desconto={produto.desconto}
-                stockQty={produto.stockQty}
-                onAdicionar={adicionarASacola}
-                feedback={feedback}
-                onAdicionarDesejos={alternarDesejo}
-                nosDesejos={nosDesejos}
-                feedbackDesejos={feedbackDesejos}
-              />
-            </div>
           </div>
         </div>
 
         {/* Seções retráteis */}
-        <div id="avaliacoes" className="mt-8 border-b border-line sm:mt-16">
+        <div id="avaliacoes" className="mt-2 border-b border-line px-3 sm:mt-16 sm:px-0">
           <DetalhesLivro
             descricao={produto.descricao}
             ficha={produto}
@@ -381,6 +427,24 @@ export default function DetalheLivro() {
             onExcluirAvaliacao={excluirAvaliacao}
           />
         </div>
+      </div>
+
+      {/* CTA flutuante fixo no rodapé (só mobile) */}
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-line bg-cream-soft/95 px-3 py-2.5 backdrop-blur-sm sm:hidden">
+        <div className="flex items-center rounded-full border border-line-strong bg-cream-deep">
+          <button type="button" onClick={() => setQuantidade((q) => Math.max(1, q - 1))} className="grid h-9 w-9 place-items-center text-coffee">−</button>
+          <span className="w-5 text-center font-body text-xs text-coffee">{quantidade}</span>
+          <button type="button" onClick={() => setQuantidade((q) => q + 1)} className="grid h-9 w-9 place-items-center text-coffee">+</button>
+        </div>
+        <button
+          type="button"
+          data-testid="btn-add-carrinho-mobile"
+          onClick={adicionarASacola}
+          disabled={produto.stockQty !== undefined && produto.stockQty !== null && produto.stockQty <= 0}
+          className="flex flex-1 items-center justify-center gap-2 rounded-full bg-forest px-4 py-2.5 font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-cream-soft disabled:opacity-50"
+        >
+          {produto.stockQty !== undefined && produto.stockQty !== null && produto.stockQty <= 0 ? 'Esgotado' : 'Adicionar à sacola'}
+        </button>
       </div>
     </main>
   )

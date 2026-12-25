@@ -13,10 +13,10 @@ export default function ItemCarrinho({
 
  return (
  <li
- className="group border-b border-line py-4 sm:py-6"
+ className="group border-b border-line py-3 sm:py-6"
  data-testid={`cart-item-${item.id}`}
  >
- <div className="grid grid-cols-[64px_1fr_auto] items-center gap-3 sm:grid-cols-[96px_1fr_auto_auto] sm:gap-6">
+ <div className="grid grid-cols-[56px_1fr_auto] items-center gap-2.5 sm:grid-cols-[96px_1fr_auto_auto] sm:gap-6">
  {/* Capa */}
  <a
  href="#"
@@ -26,14 +26,14 @@ export default function ItemCarrinho({
  <img
  src={item.imagem}
  alt={`Capa de ${item.titulo}`}
- className="h-[86px] w-full rounded-sm object-contain shadow-cover sm:h-[130px]"
+ className="h-[74px] w-full rounded-sm object-contain shadow-cover sm:h-[130px]"
  {...atributosCapa(item.imagem, { larguraExibida: 130, ajuste: 'contain' })}
  />
  </a>
 
  {/* Título e autor */}
  <div className="min-w-0">
- <h3 className="line-clamp-2 font-display text-base font-medium leading-snug tracking-[0.01em] text-coffee sm:text-2xl">
+ <h3 className="line-clamp-1 font-body text-[13px] font-medium leading-tight text-coffee sm:line-clamp-none sm:font-display sm:text-2xl sm:leading-snug sm:tracking-[0.01em]">
  <a
  href="#"
  onClick={(event) => event.preventDefault()}
@@ -43,7 +43,7 @@ export default function ItemCarrinho({
  </a>
  </h3>
 
- <p className="mt-0.5 truncate font-body text-xs font-medium text-coffee-soft sm:mt-1 sm:text-sm">
+ <p className="mt-0.5 truncate font-body text-[11px] text-coffee-faint sm:mt-1 sm:text-sm sm:font-medium sm:text-coffee-soft">
  {item.autor}
  </p>
 

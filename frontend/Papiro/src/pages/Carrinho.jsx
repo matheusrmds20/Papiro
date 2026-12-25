@@ -59,8 +59,8 @@ export default function Carrinho() {
 
   return (
     <main className="bg-cream-deep">
-      <div className="mx-auto max-w-[1400px] px-4 py-6 sm:px-8 sm:py-16">
-        <h1 className="font-display text-2xl leading-tight font-normal text-coffee sm:text-4xl">
+      <div className="mx-auto max-w-[1400px] px-3 pb-28 pt-4 sm:px-8 sm:pb-16 sm:pt-16">
+        <h1 className="font-display text-lg leading-tight font-normal text-coffee sm:text-4xl">
           Sacola de compras
         </h1>
 
