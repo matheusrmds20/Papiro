@@ -55,13 +55,13 @@ export default function LivrosDestaque({
  <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
  {/* Cabeçalho da seção */}
  <div className="flex flex-col items-center text-center">
- <p className="label-caps text-caramel-dark">Seleção da Editora</p>
+ <p className="label-caps hidden text-caramel-dark sm:block">Seleção da Editora</p>
 
- <h2 className="mt-2 font-display text-2xl font-normal leading-tight tracking-[-0.01em] text-forest sm:mt-3 sm:text-4xl">
+ <h2 className="font-display text-base font-normal leading-tight tracking-[-0.01em] text-forest sm:mt-3 sm:text-4xl">
  Livros em Destaque
  </h2>
 
- <p className="mt-2 max-w-[36rem] font-body text-sm font-normal leading-relaxed text-coffee-soft sm:mt-4 sm:text-base">
+ <p className="mt-2 hidden max-w-[36rem] font-body text-sm font-normal leading-relaxed text-coffee-soft sm:mt-4 sm:block sm:text-base">
  Obras cuidadosamente selecionadas pela nossa curadoria para inspirar, encantar e transformar seus momentos de leitura.
  </p>
 

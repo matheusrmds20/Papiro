@@ -40,7 +40,7 @@ export default function SlidePromocoes({ ofertas = [], carregando = false }) {
  {/* Cabeçalho com título e controles do Slider */}
  <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
  <div>
- <div className="inline-flex items-center gap-2 rounded-full bg-gold/15 px-3.5 py-1 text-gold-dark">
+ <div className="hidden items-center gap-2 rounded-full bg-gold/15 px-3.5 py-1 text-gold-dark sm:inline-flex">
  {/* Ponto estático: pulsar para sempre sem informação real cansa a vista. */}
 {/* O `animate-pulse` real ficou só nos skeletons de carregamento. */}
 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-gold" />
@@ -49,11 +49,11 @@ export default function SlidePromocoes({ ofertas = [], carregando = false }) {
  </span>
  </div>
 
- <h2 className="mt-2 font-display text-2xl font-normal leading-tight tracking-[-0.01em] text-forest sm:mt-3 sm:text-4xl">
+ <h2 className="font-display text-base font-normal leading-tight tracking-[-0.01em] text-forest sm:mt-3 sm:text-4xl">
  Promoções da Semana
  </h2>
 
- <p className="mt-2 max-w-[34rem] font-body text-sm font-normal leading-relaxed text-coffee-soft sm:text-base">
+ <p className="mt-2 hidden max-w-[34rem] font-body text-sm font-normal leading-relaxed text-coffee-soft sm:block sm:text-base">
  Edições especiais, boxes e títulos selecionados com até 40% de desconto para enriquecer seu acervo.
  </p>
  </div>

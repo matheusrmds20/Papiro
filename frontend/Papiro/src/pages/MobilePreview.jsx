@@ -2,11 +2,13 @@
  * MobilePreview — protótipo estático do redesenho mobile (web, não app).
  *
  * Página isolada (rota /mobile-preview), fora do AppLayout e sem tocar nas
- * telas reais. Mostra 4 telas-chave em largura de celular dentro de uma
- * moldura neutra de "navegador", com padrões de site responsivo:
+ * telas reais. Mostra 4 telas-chave em largura de celular, com padrões de
+ * site responsivo e densidade de "web mobile":
  *   - topo fixo com logo, busca e ícones (sem status bar / sem bottom nav)
  *   - menu de navegação em drawer (hambúrguer) para o secundário
- *   - grid de 2 colunas, chips de categoria roláveis, CTAs sticky
+ *   - topo de página enxuto: títulos pequenos, sem parágrafos descritivos
+ *   - grid de 2 colunas denso (título 1 linha, autor pequeno, preço forte)
+ *   - detalhe: título acima da capa, CTA fixo no rodapé
  */
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -31,12 +33,7 @@ const CATEGORIAS = ['Todas', 'Ficção', 'Não-ficção', 'Clássicos', 'Poesia'
 
 const brl = (v) => `R$ ${v.toFixed(2).replace('.', ',')}`
 
-/* ---------- Peças reutilizadas pelas telas ---------- */
-
-/**
- * Moldura de navegador (não de celular): só a largura de um aparelho, sem
- * barra de status e sem elementos de app nativo.
- */
+/** Moldura de navegador (não de celular): só a largura de um aparelho. */
 function Moldura({ rotulo, children }) {
   return (
     <div className="flex flex-col items-center gap-3">
@@ -48,16 +45,12 @@ function Moldura({ rotulo, children }) {
   )
 }
 
-/**
- * Cabeçalho web responsivo (padrão do site, não de app).
- * Linha 1: logo + ícones. Linha 2: busca (no celular o campo é acessível
- * pelo ícone de busca, que expande — mantém o padrão web sem "bottom nav").
- */
+/** Cabeçalho web responsivo compacto: logo + ícones, busca expansível no mobile. */
 function CabecalhoWeb({ menuAberto, onToggleMenu, buscaAberta, onToggleBusca }) {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-cream-soft/95 backdrop-blur-sm">
-      <div className="flex h-14 items-center justify-between gap-2 px-4">
-        <div className="flex items-center gap-2">
+      <div className="flex h-12 items-center justify-between gap-2 px-3">
+        <div className="flex items-center gap-1">
           <button
             type="button"
             aria-label="Abrir menu"
@@ -67,11 +60,11 @@ function CabecalhoWeb({ menuAberto, onToggleMenu, buscaAberta, onToggleBusca }) 
           >
             <MenuIcon className="h-5 w-5" />
           </button>
-          <span className="font-display text-xl font-medium leading-none text-coffee">
+          <span className="font-display text-lg font-medium leading-none text-coffee">
             Papiro
           </span>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5">
           <button
             type="button"
             aria-label="Buscar"
@@ -93,21 +86,21 @@ function CabecalhoWeb({ menuAberto, onToggleMenu, buscaAberta, onToggleBusca }) 
             className="relative grid h-10 w-10 place-items-center text-coffee"
           >
             <BagIcon />
-            <span className="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-gold px-1 font-body text-[10px] font-semibold text-cream-soft">
+            <span className="absolute right-0.5 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-gold px-1 font-body text-[10px] font-semibold text-cream-soft">
               2
             </span>
           </button>
         </div>
       </div>
 
-      {/* Busca: cole o campo aqui; no mobile o campo vive numa barra que abre. */}
+      {/* Busca: barra que abre no mobile, colada no topo. */}
       <div
         className={`overflow-hidden border-line bg-cream-soft transition-[max-height] duration-200 ${
           buscaAberta ? 'max-h-20 border-t' : 'max-h-0'
         }`}
       >
-        <div className="flex items-center gap-2 px-4 py-3">
-          <div className="flex flex-1 items-center gap-2 rounded-sm border border-line-strong bg-cream-deep px-3 py-2">
+        <div className="flex items-center gap-2 px-3 py-2.5">
+          <div className="flex flex-1 items-center gap-2 rounded-full border border-line-strong bg-cream-deep px-3 py-2">
             <SearchIcon className="h-4 w-4 text-coffee-faint" />
             <span className="truncate font-body text-xs text-coffee-faint">
               Buscar por título ou autor…
@@ -115,7 +108,7 @@ function CabecalhoWeb({ menuAberto, onToggleMenu, buscaAberta, onToggleBusca }) 
           </div>
           <button
             type="button"
-            className="rounded-sm bg-forest px-4 py-2 font-body text-xs font-semibold text-cream-soft"
+            className="rounded-full bg-forest px-3.5 py-2 font-body text-xs font-semibold text-cream-soft"
           >
             Buscar
           </button>
@@ -124,11 +117,11 @@ function CabecalhoWeb({ menuAberto, onToggleMenu, buscaAberta, onToggleBusca }) 
 
       {/* Menu de navegação em drawer (links secundários do site). */}
       {menuAberto && (
-        <nav className="border-t border-line bg-cream-soft px-4 py-3">
-          <ul className="space-y-1 font-body text-sm text-coffee">
+        <nav className="border-t border-line bg-cream-soft px-3 py-2">
+          <ul className="font-body text-sm text-coffee">
             {['Início', 'Acervo', 'Mais vendidos', 'Sobre nós', 'Minha conta'].map((item) => (
               <li key={item}>
-                <span className="block rounded-sm px-2 py-2 hover:bg-cream-tint">
+                <span className="block rounded-sm px-2 py-2.5 hover:bg-cream-tint">
                   {item}
                 </span>
               </li>
@@ -140,30 +133,30 @@ function CabecalhoWeb({ menuAberto, onToggleMenu, buscaAberta, onToggleBusca }) 
   )
 }
 
-/** Card de livro compacto para o grid de 2 colunas. */
+/** Card de livro denso: capa + título 1 linha + autor + preço com ação. */
 function CardLivro({ livro }) {
   return (
     <article className="flex flex-col">
       <div className="relative aspect-[3/4] overflow-hidden rounded-md bg-coffee shadow-cover">
         <img src={livro.image} alt={`Capa de ${livro.title}`} className="h-full w-full object-cover" />
         {livro.badge && (
-          <span className="absolute left-2 top-2 rounded-sm bg-forest/95 px-1.5 py-0.5 font-body text-[10px] font-semibold uppercase tracking-[0.12em] text-cream-soft">
+          <span className="absolute left-1.5 top-1.5 rounded-sm bg-forest/95 px-1.5 py-0.5 font-body text-[9px] font-semibold uppercase tracking-[0.08em] text-cream-soft">
             {livro.badge}
           </span>
         )}
       </div>
-      <h3 className="mt-2 line-clamp-2 font-display text-sm font-normal leading-tight text-coffee">
+      <h3 className="mt-1.5 line-clamp-1 font-body text-[13px] font-medium leading-tight text-coffee">
         {livro.title}
       </h3>
-      <p className="mt-0.5 truncate font-body text-2xs text-coffee-soft">{livro.author}</p>
-      <div className="mt-1.5 flex items-center justify-between gap-1">
-        <span className="font-body text-sm font-semibold text-forest">{brl(livro.price)}</span>
+      <p className="mt-0.5 truncate font-body text-[11px] text-coffee-faint">{livro.author}</p>
+      <div className="mt-1 flex items-center justify-between gap-1">
+        <span className="font-body text-[13px] font-semibold text-forest">{brl(livro.price)}</span>
         <button
           type="button"
           aria-label="Adicionar à sacola"
-          className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-forest text-cream-soft"
+          className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-forest text-cream-soft"
         >
-          <BagIcon className="h-4 w-4" />
+          <BagIcon className="h-3.5 w-3.5" />
         </button>
       </div>
     </article>
@@ -173,11 +166,11 @@ function CardLivro({ livro }) {
 /** Chip de categoria (scroll horizontal, padrão de filtro web). */
 function Chips() {
   return (
-    <div className="flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <div className="flex gap-1.5 overflow-x-auto px-3 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {CATEGORIAS.map((c, i) => (
         <span
           key={c}
-          className={`shrink-0 rounded-full border px-3.5 py-1.5 font-body text-xs font-medium ${
+          className={`shrink-0 rounded-full border px-3 py-1 font-body text-[11px] font-medium ${
             i === 0
               ? 'border-forest bg-forest text-cream-soft'
               : 'border-line-strong bg-cream-soft text-coffee'
@@ -220,10 +213,9 @@ export default function MobilePreview() {
               Papiro no celular — site responsivo
             </h1>
             <p className="mt-2 max-w-[46rem] font-body text-sm text-coffee-soft">
-              Quatro telas-chave pensadas para o celular como <strong>site web</strong>,
-              não como app: topo fixo com logo, busca e ícones, menu de navegação
-              em drawer, grid de 2 colunas e chips de categoria roláveis. Sem
-              barra de status nem navegação inferior de aplicativo.
+              Versão densa de <strong>web mobile</strong>: topo enxuto, cards
+              compactos (título 1 linha, autor pequeno, preço forte), grid de 2
+              colunas e detalhe com título acima da capa e CTA fixo no rodapé.
             </p>
           </div>
           <button
@@ -263,39 +255,46 @@ export default function MobilePreview() {
                 buscaAberta={buscaAberta}
                 onToggleBusca={() => setBuscaAberta((v) => !v)}
               />
-              <section className="bg-cream px-4 pb-6 pt-6">
-                <p className="font-body text-2xs font-semibold uppercase tracking-[0.16em] text-caramel-dark">
-                  Livraria independente · desde 2026
+              {/* Hero enxuto: cabe na metade da tela */}
+              <section className="bg-cream px-3 py-4">
+                <p className="font-body text-[10px] font-semibold uppercase tracking-[0.14em] text-caramel-dark">
+                  Livraria independente
                 </p>
-                <h2 className="mt-2 font-display text-2xl font-normal leading-tight text-forest">
-                  Histórias que merecem ficar por perto.
+                <h2 className="mt-1 font-display text-xl font-normal leading-tight text-forest">
+                  Histórias para ficar por perto.
                 </h2>
-                <p className="mt-2 font-body text-xs leading-relaxed text-coffee-soft">
-                  Uma curadoria atenta de livros para acompanhar suas pausas,
-                  conversas e próximas descobertas.
-                </p>
                 <button
                   type="button"
-                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-sm bg-forest px-5 py-3 font-body text-xs font-semibold uppercase tracking-[0.18em] text-cream-soft"
+                  className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-forest px-4 py-2.5 font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-cream-soft"
                 >
-                  Explorar a coleção <ArrowRightIcon />
+                  Explorar a coleção <ArrowRightIcon className="h-3.5 w-3.5" />
                 </button>
-                <div className="mt-4 flex flex-wrap items-center gap-2 font-body text-2xs text-coffee-soft">
-                  <span className="rounded-full bg-cream-tint px-2 py-1">Curadoria independente</span>
-                  <span className="rounded-full bg-cream-tint px-2 py-1">Envio para todo o Brasil</span>
-                </div>
               </section>
 
-              <section className="px-4 pb-2 pt-5">
+              <section className="bg-cream-deep px-3 pb-1 pt-3">
                 <div className="flex items-baseline justify-between">
-                  <h3 className="font-display text-lg text-forest">Destaques</h3>
-                  <span className="font-body text-2xs uppercase tracking-[0.14em] text-caramel-dark">
+                  <h3 className="font-display text-base text-forest">Destaques</h3>
+                  <span className="font-body text-[11px] font-medium text-caramel-dark">
                     Ver todos
                   </span>
                 </div>
               </section>
-              <div className="grid grid-cols-2 gap-3 px-4 pb-6">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-4 bg-cream-deep px-3 pb-4">
                 {LIVROS.slice(0, 4).map((l) => (
+                  <CardLivro key={l.id} livro={l} />
+                ))}
+              </div>
+
+              <section className="bg-cream px-3 pb-1 pt-3">
+                <div className="flex items-baseline justify-between">
+                  <h3 className="font-display text-base text-forest">Promoções</h3>
+                  <span className="font-body text-[11px] font-medium text-caramel-dark">
+                    Ver todos
+                  </span>
+                </div>
+              </section>
+              <div className="grid grid-cols-2 gap-x-3 gap-y-4 bg-cream px-3 pb-4">
+                {LIVROS.slice(2, 4).map((l) => (
                   <CardLivro key={l.id} livro={l} />
                 ))}
               </div>
@@ -311,17 +310,23 @@ export default function MobilePreview() {
                 buscaAberta={buscaAberta}
                 onToggleBusca={() => setBuscaAberta((v) => !v)}
               />
-              <div className="bg-cream-deep px-4 pb-2 pt-3">
-                <p className="font-body text-2xs text-coffee-faint">Início › Acervo</p>
-                <h2 className="mt-1 font-display text-2xl font-normal text-forest">O Acervo</h2>
+              {/* Topo enxuto: título pequeno + busca inline */}
+              <div className="px-3 pb-2 pt-3">
+                <div className="flex items-baseline justify-between">
+                  <h2 className="font-display text-lg font-normal text-forest">Acervo</h2>
+                  <span className="font-body text-[11px] text-coffee-faint">24 títulos</span>
+                </div>
+                <div className="mt-2 flex items-center gap-2 rounded-full border border-line-strong bg-cream-soft px-3 py-2">
+                  <SearchIcon className="h-4 w-4 text-coffee-faint" />
+                  <span className="truncate font-body text-xs text-coffee-faint">
+                    Buscar por título, autor ou ISBN…
+                  </span>
+                </div>
               </div>
-              <div className="pb-1 pt-2">
+              <div className="pb-1 pt-1">
                 <Chips />
               </div>
-              <p className="px-4 pb-2 pt-2 font-body text-2xs text-coffee-soft">
-                24 títulos · página 1 de 2
-              </p>
-              <div className="grid grid-cols-2 gap-3 px-4 pb-6">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-4 px-3 pb-5 pt-2">
                 {LIVROS.map((l) => (
                   <CardLivro key={l.id} livro={l} />
                 ))}
@@ -338,58 +343,67 @@ export default function MobilePreview() {
                 buscaAberta={buscaAberta}
                 onToggleBusca={() => setBuscaAberta((v) => !v)}
               />
-              <div className="bg-cream-soft px-4 pb-5 pt-4">
-                <div className="flex gap-4">
-                  <div className="relative aspect-[3/4] w-28 shrink-0 overflow-hidden rounded-md bg-coffee shadow-cover">
-                    <img
-                      src="/capas/dom-casmurro.jpg"
-                      alt="Capa de Dom Casmurro"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-body text-2xs uppercase tracking-[0.14em] text-caramel-dark">
-                      Clássicos
-                    </p>
-                    <h2 className="mt-1 font-display text-lg font-normal leading-tight text-coffee">
-                      Dom Casmurro
-                    </h2>
-                    <p className="mt-1 font-body text-xs text-coffee-soft">Machado de Assis</p>
-                    <div className="mt-2 flex items-center gap-1 font-body text-2xs text-gold">
-                      ★★★★★ <span className="text-coffee-faint">(128)</span>
-                    </div>
-                  </div>
+              {/* Título acima da capa (leitura imediata) */}
+              <div className="bg-cream-soft px-3 pb-3 pt-3">
+                <p className="font-body text-[10px] font-semibold uppercase tracking-[0.12em] text-caramel-dark">
+                  Clássicos
+                </p>
+                <h2 className="mt-1 font-display text-lg font-normal leading-tight text-coffee">
+                  Dom Casmurro
+                </h2>
+                <p className="mt-0.5 font-body text-xs text-coffee-soft">Machado de Assis</p>
+                <div className="mt-1 flex items-center gap-1 font-body text-[11px] text-gold">
+                  ★★★★★ <span className="text-coffee-faint">(128)</span>
                 </div>
-                <div className="mt-4 flex items-baseline gap-2">
-                  <span className="font-display text-2xl text-forest">{brl(42.9)}</span>
+              </div>
+
+              {/* Capa mais baixa, ocupando a largura */}
+              <div className="bg-cream-soft px-3 pb-3">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-coffee shadow-cover">
+                  <img
+                    src="/capas/dom-casmurro.jpg"
+                    alt="Capa de Dom Casmurro"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </div>
+
+              {/* Preço + descrição */}
+              <div className="border-t border-line px-3 py-3">
+                <div className="flex items-baseline gap-2">
+                  <span className="font-display text-xl text-forest">{brl(42.9)}</span>
                   <span className="font-body text-xs text-coffee-faint line-through">{brl(54.9)}</span>
+                  <span className="ml-auto rounded-sm bg-forest/10 px-1.5 py-0.5 font-body text-[10px] font-semibold text-forest">
+                    −22%
+                  </span>
                 </div>
-                <p className="mt-3 font-body text-xs leading-relaxed text-coffee-soft">
+                <p className="mt-2 font-body text-xs leading-relaxed text-coffee-soft">
                   Bentinho relembra a juventude e a paixão por Capitu, num dos
                   maiores enigmas da literatura brasileira.
                 </p>
               </div>
 
-              <div className="flex items-center justify-between gap-2 border-t border-line bg-cream-deep px-4 py-3">
-                <div className="flex items-center gap-1 rounded-sm border border-line-strong bg-cream-soft">
-                  <button type="button" className="grid h-10 w-10 place-items-center text-coffee">−</button>
-                  <span className="w-6 text-center font-body text-sm text-coffee">1</span>
-                  <button type="button" className="grid h-10 w-10 place-items-center text-coffee">+</button>
+              <div className="px-3 py-2">
+                <h3 className="font-display text-sm text-forest">Sobre o livro</h3>
+                <p className="mt-1 font-body text-xs leading-relaxed text-coffee-soft">
+                  Ficha técnica, avaliações e recomendações continuam abaixo, em
+                  blocos empilhados.
+                </p>
+              </div>
+
+              {/* CTA fixo no rodapé no mobile */}
+              <div className="sticky bottom-0 flex items-center gap-2 border-t border-line bg-cream-soft px-3 py-2.5">
+                <div className="flex items-center rounded-full border border-line-strong bg-cream-deep">
+                  <button type="button" className="grid h-9 w-9 place-items-center text-coffee">−</button>
+                  <span className="w-5 text-center font-body text-xs text-coffee">1</span>
+                  <button type="button" className="grid h-9 w-9 place-items-center text-coffee">+</button>
                 </div>
                 <button
                   type="button"
-                  className="flex flex-1 items-center justify-center gap-2 rounded-sm bg-forest px-4 py-3 font-body text-xs font-semibold uppercase tracking-[0.16em] text-cream-soft"
+                  className="flex flex-1 items-center justify-center gap-2 rounded-full bg-forest px-4 py-2.5 font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-cream-soft"
                 >
-                  <BagIcon className="h-4 w-4" /> Adicionar à sacola
+                  Adicionar à sacola
                 </button>
-              </div>
-
-              <div className="px-4 py-4">
-                <h3 className="font-display text-base text-forest">Sobre o livro</h3>
-                <p className="mt-2 font-body text-xs leading-relaxed text-coffee-soft">
-                  Ficha técnica, avaliações e recomendações continuam logo abaixo,
-                  em blocos empilhados e fáceis de rolar.
-                </p>
               </div>
             </Moldura>
           )}
@@ -403,58 +417,58 @@ export default function MobilePreview() {
                 buscaAberta={buscaAberta}
                 onToggleBusca={() => setBuscaAberta((v) => !v)}
               />
-              <div className="bg-cream-deep px-4 pb-3 pt-4">
-                <h2 className="font-display text-2xl font-normal text-forest">Sua sacola</h2>
-                <p className="mt-1 font-body text-xs text-coffee-soft">2 itens</p>
+              <div className="px-3 pb-1 pt-3">
+                <h2 className="font-display text-lg font-normal text-forest">Sua sacola</h2>
+                <p className="font-body text-[11px] text-coffee-soft">2 itens</p>
               </div>
-              <div className="space-y-3 px-4">
+              <div className="space-y-2 px-3 pt-2">
                 {[LIVROS[0], LIVROS[3]].map((l) => (
                   <div
                     key={l.id}
-                    className="flex gap-3 rounded-md border border-line bg-cream-soft p-3"
+                    className="flex gap-3 rounded-md border border-line bg-cream-soft p-2.5"
                   >
-                    <div className="aspect-[3/4] w-16 shrink-0 overflow-hidden rounded-sm bg-coffee">
+                    <div className="aspect-[3/4] w-14 shrink-0 overflow-hidden rounded-sm bg-coffee">
                       <img src={l.image} alt={l.title} className="h-full w-full object-cover" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="line-clamp-2 font-display text-sm leading-tight text-coffee">
+                      <h3 className="line-clamp-1 font-body text-[13px] font-medium leading-tight text-coffee">
                         {l.title}
                       </h3>
-                      <p className="mt-0.5 truncate font-body text-2xs text-coffee-soft">{l.author}</p>
-                      <div className="mt-2 flex items-center justify-between">
-                        <span className="font-body text-sm font-semibold text-forest">
+                      <p className="mt-0.5 truncate font-body text-[11px] text-coffee-faint">{l.author}</p>
+                      <div className="mt-1.5 flex items-center justify-between">
+                        <span className="font-body text-[13px] font-semibold text-forest">
                           {brl(l.price)}
                         </span>
-                        <div className="flex items-center gap-1 rounded-sm border border-line-strong bg-cream-deep">
-                          <button type="button" className="grid h-8 w-8 place-items-center text-coffee">−</button>
-                          <span className="w-5 text-center font-body text-xs text-coffee">1</span>
-                          <button type="button" className="grid h-8 w-8 place-items-center text-coffee">+</button>
+                        <div className="flex items-center rounded-full border border-line-strong bg-cream-deep">
+                          <button type="button" className="grid h-7 w-7 place-items-center text-coffee">−</button>
+                          <span className="w-4 text-center font-body text-[11px] text-coffee">1</span>
+                          <button type="button" className="grid h-7 w-7 place-items-center text-coffee">+</button>
                         </div>
                       </div>
                     </div>
                   </div>
                 ))}
               </div>
-              <div className="mt-4 border-t border-line px-4 py-3">
-                <div className="flex items-center justify-between font-body text-xs text-coffee-soft">
+              <div className="mt-3 border-t border-line px-3 py-2">
+                <div className="flex items-center justify-between font-body text-[11px] text-coffee-soft">
                   <span>Subtotal</span>
                   <span>{brl(78.8)}</span>
                 </div>
-                <div className="mt-1 flex items-center justify-between font-body text-xs text-coffee-soft">
+                <div className="mt-0.5 flex items-center justify-between font-body text-[11px] text-coffee-soft">
                   <span>Frete</span>
                   <span className="text-forest">A calcular</span>
                 </div>
-                <div className="mt-2 flex items-center justify-between font-body text-base font-semibold text-forest">
+                <div className="mt-1.5 flex items-center justify-between font-body text-sm font-semibold text-forest">
                   <span>Total</span>
                   <span>{brl(78.8)}</span>
                 </div>
               </div>
-              <div className="border-t border-line bg-cream-soft px-4 py-3">
+              <div className="border-t border-line bg-cream-soft px-3 py-2.5">
                 <button
                   type="button"
-                  className="flex w-full items-center justify-center gap-2 rounded-sm bg-forest px-5 py-3 font-body text-xs font-semibold uppercase tracking-[0.18em] text-cream-soft"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-forest px-4 py-2.5 font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-cream-soft"
                 >
-                  Finalizar compra <ArrowRightIcon />
+                  Finalizar compra <ArrowRightIcon className="h-3.5 w-3.5" />
                 </button>
               </div>
             </Moldura>

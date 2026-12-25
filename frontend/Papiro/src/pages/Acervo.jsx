@@ -163,25 +163,33 @@ export default function Acervo() {
 
   return (
     <main className="bg-cream-deep">
-      {/* Cabeçalho editorial */}
-      <section className="border-b border-line bg-cream-soft">
-        <div className="mx-auto max-w-[1400px] px-4 py-6 sm:px-8 sm:py-14">
-          <Migalhas
-            itens={[{ rotulo: 'Início' }, { rotulo: 'Acervo' }]}
-          />
+      {/* Cabeçalho editorial — no mobile, topo enxuto (título + busca), sem migrate/descrição */}
+      <section className="border-b border-line bg-cream-soft sm:border-b">
+        <div className="mx-auto max-w-[1400px] px-4 py-4 sm:px-8 sm:py-14">
+          <div className="hidden sm:block">
+            <Migalhas itens={[{ rotulo: 'Início' }, { rotulo: 'Acervo' }]} />
 
-          <p className="label-caps mt-4 text-caramel-dark sm:mt-6">Catálogo completo</p>
-          <h1 className="mt-2 font-display text-2xl font-normal leading-tight tracking-[-0.01em] text-forest sm:mt-3 sm:text-4xl">
-            O Acervo
-          </h1>
-          <p className="mt-2 max-w-[38rem] font-body text-sm font-normal leading-relaxed text-coffee-soft sm:mt-3 sm:text-base">
-            Todos os títulos disponíveis na livraria. Percorra com calma — aqui
-            nada tem pressa.
-          </p>
+            <p className="label-caps mt-6 text-caramel-dark">Catálogo completo</p>
+            <h1 className="mt-3 font-display text-4xl font-normal leading-tight tracking-[-0.01em] text-forest">
+              O Acervo
+            </h1>
+            <p className="mt-3 max-w-[38rem] font-body text-base font-normal leading-relaxed text-coffee-soft">
+              Todos os títulos disponíveis na livraria. Percorra com calma — aqui
+              nada tem pressa.
+            </p>
+          </div>
+
+          {/* Mobile: título + contador numa linha só */}
+          <div className="flex items-baseline justify-between sm:hidden">
+            <h1 className="font-display text-lg font-normal text-forest">Acervo</h1>
+            <span className="font-body text-[11px] text-coffee-faint">
+              {totalItens} {totalItens === 1 ? 'título' : 'títulos'}
+            </span>
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1400px] px-4 py-6 sm:px-8 sm:py-16">
+      <section className="mx-auto max-w-[1400px] px-4 py-4 sm:px-8 sm:py-16">
         {/* Busca livre: comita no debounce ou no Enter. */}
         <form
           role="search"
@@ -197,7 +205,7 @@ export default function Acervo() {
               onChange={(e) => setTermoBusca(e.target.value)}
               placeholder="Buscar por título, autor ou ISBN…"
               aria-label="Buscar no acervo"
-              className="w-full rounded-sm border border-line-strong bg-cream-soft px-4 py-2.5 pr-10 font-body text-sm text-coffee placeholder:text-coffee-faint focus:not-focus-visible:outline-none focus-visible:border-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+              className="w-full rounded-full border border-line-strong bg-cream-soft px-4 py-2.5 pr-10 font-body text-xs text-coffee placeholder:text-coffee-faint focus:not-focus-visible:outline-none focus-visible:border-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest sm:rounded-sm sm:text-sm"
             />
             {termoBusca && (
               <button
@@ -213,8 +221,9 @@ export default function Acervo() {
         </form>
 
         {/* Barra de estado + filtros */}
-        <div className="mt-4 flex flex-col gap-3 sm:mt-0 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
-          <p className="font-body text-xs text-coffee-soft">
+        <div className="mt-3 flex flex-col gap-2 sm:mt-0 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
+          {/* contador só aparece no mobile dentro do título (acima) */}
+          <p className="hidden font-body text-xs text-coffee-soft sm:block">
             {carregando
               ? 'Carregando títulos…'
               : totalItens > 0
@@ -234,11 +243,11 @@ export default function Acervo() {
           </p>
 
           {categorias.length > 0 && (
-            <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden">
+            <div className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden">
               <button
                 type="button"
                 onClick={() => filtrarPor(null)}
-                className={`shrink-0 rounded-full border px-4 py-2 font-body text-2xs font-semibold uppercase tracking-wider transition-colors duration-150 sm:rounded-sm ${
+                className={`shrink-0 rounded-full border px-3 py-1 font-body text-[11px] font-medium transition-colors duration-150 sm:rounded-sm sm:px-4 sm:py-2 sm:text-2xs sm:font-semibold sm:uppercase sm:tracking-wider ${
                   !filtrando
                     ? 'border-forest bg-forest text-cream-soft shadow-sm anel-foco-claro'
                     : 'border-line-strong bg-cream-soft text-coffee-soft hover:border-forest hover:text-forest'
@@ -254,7 +263,7 @@ export default function Acervo() {
                     key={cat.id}
                     type="button"
                     onClick={() => filtrarPor(cat.id)}
-                    className={`shrink-0 rounded-full border px-4 py-2 font-body text-2xs font-semibold uppercase tracking-wider transition-colors duration-150 sm:rounded-sm ${
+                    className={`shrink-0 rounded-full border px-3 py-1 font-body text-[11px] font-medium transition-colors duration-150 sm:rounded-sm sm:px-4 sm:py-2 sm:text-2xs sm:font-semibold sm:uppercase sm:tracking-wider ${
                       ativo
                         ? 'border-forest bg-forest text-cream-soft shadow-sm anel-foco-claro'
                         : 'border-line-strong bg-cream-soft text-coffee-soft hover:border-forest hover:text-forest'
@@ -272,7 +281,7 @@ export default function Acervo() {
         <div
           role="status"
           aria-busy={carregando}
-          className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 sm:mt-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 xl:grid-cols-4"
+          className="mt-4 grid grid-cols-2 gap-x-3 gap-y-4 sm:mt-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 xl:grid-cols-4"
         >
           {carregando &&
             Array.from({ length: ITENS_POR_PAGINA }).map((_, i) => (
