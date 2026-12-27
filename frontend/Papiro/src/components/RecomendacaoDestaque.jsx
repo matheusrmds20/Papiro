@@ -21,16 +21,16 @@ export default function RecomendacaoDestaque({
  role="status"
  aria-busy="true"
  aria-label="Carregando recomendação"
- className="bg-cream-deep py-16 sm:py-24"
+ className="bg-cream-deep py-8 sm:py-24"
  >
  <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
  <div className="mb-12 text-center sm:mb-16">
  <p className="label-caps text-caramel-dark">Escolha do Livreiro</p>
- <h2 className="mt-3 font-display text-3xl font-normal leading-tight tracking-[-0.01em] text-forest sm:text-4xl">
+ <h2 className="mt-2 font-display text-2xl font-normal leading-tight tracking-[-0.01em] text-forest sm:mt-3 sm:text-4xl">
  Recomendação da Casa
  </h2>
  </div>
- <div className="grid gap-10 rounded-md border border-line bg-cream-soft p-6 sm:p-10 lg:grid-cols-12 lg:p-14">
+ <div className="grid gap-6 rounded-md border border-line bg-cream-soft p-4 sm:gap-10 sm:p-10 lg:grid-cols-12 lg:p-14">
  <div className="lg:col-span-5">
  <div className="mx-auto aspect-[3/4] w-full max-w-[320px] animate-pulse rounded-md bg-line/60" />
  </div>
@@ -52,7 +52,7 @@ export default function RecomendacaoDestaque({
  // Sem produto nenhum no catálogo: seção some de forma limpa.
  if (!produto) {
  return (
- <section id="recomendacao" className="bg-cream-deep py-16 sm:py-24">
+ <section id="recomendacao" className="bg-cream-deep py-8 sm:py-24">
  <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
  <div className="rounded-md border border-dashed border-line-strong bg-cream-soft/60 px-6 py-16 text-center">
  <p className="label-caps text-caramel-dark">Escolha do Livreiro</p>
@@ -90,12 +90,12 @@ export default function RecomendacaoDestaque({
  })
 
  return (
- <section id="recomendacao" className="bg-cream-deep py-16 sm:py-24">
+ <section id="recomendacao" className="bg-cream-deep py-8 sm:py-24">
  <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
  {/* Cabeçalho da seção */}
  <div className="mb-12 text-center sm:mb-16">
  <p className="label-caps text-caramel-dark">Escolha do Livreiro</p>
- <h2 className="mt-3 font-display text-3xl font-normal leading-tight tracking-[-0.01em] text-forest sm:text-4xl">
+ <h2 className="mt-2 font-display text-2xl font-normal leading-tight tracking-[-0.01em] text-forest sm:mt-3 sm:text-4xl">
  Recomendação da Casa
  </h2>
  <p className="mx-auto mt-3 max-w-[34rem] font-body text-sm font-normal leading-relaxed text-coffee-soft sm:text-base">
@@ -110,7 +110,7 @@ export default function RecomendacaoDestaque({
  <Quill width={260} />
  </div>
 
- <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:gap-14 lg:p-14">
+ <div className="grid gap-6 p-4 sm:gap-10 sm:p-10 lg:grid-cols-12 lg:gap-14 lg:p-14">
  {/* Coluna da Capa do Livro (5 colunas no desktop) */}
  <div className="flex flex-col items-center justify-center lg:col-span-5">
  <div className="group relative w-full max-w-[320px]">
@@ -169,7 +169,7 @@ export default function RecomendacaoDestaque({
  </div>
 
  {/* Título e Autor */}
- <h3 className="mt-3.5 font-display text-3xl font-normal leading-tight text-coffee sm:text-4xl">
+ <h3 className="mt-2.5 font-display text-2xl font-normal leading-tight text-coffee sm:mt-3.5 sm:text-4xl">
  <a
  href="#"
  onClick={(e) => {
@@ -206,7 +206,7 @@ export default function RecomendacaoDestaque({
  <div className="mt-8 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
  <div>
  <div className="flex items-baseline gap-3">
- <span className="font-display text-3xl font-semibold leading-none text-forest">
+ <span className="font-display text-2xl font-semibold leading-none text-forest sm:text-3xl">
  {formatarPreco(produto.precoFinal)}
  </span>
  {produto.precoOriginal != null && (

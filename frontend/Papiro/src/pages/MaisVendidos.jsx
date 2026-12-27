@@ -116,7 +116,7 @@ export default function MaisVendidos() {
     <main className="bg-cream-deep">
       {/* Cabeçalho Editorial */}
       <section className="border-b border-line bg-cream-soft">
-        <div className="mx-auto max-w-[1400px] px-5 py-10 sm:px-8 sm:py-14">
+        <div className="mx-auto max-w-[1400px] px-4 py-6 sm:px-8 sm:py-14">
           <Migalhas
             itens={[
               { rotulo: 'Início', onClick: () => navigate('/') },
@@ -124,11 +124,11 @@ export default function MaisVendidos() {
             ]}
           />
 
-          <p className="label-caps mt-6 text-caramel-dark">Os preferidos dos leitores</p>
-          <h1 className="mt-3 font-display text-3xl font-normal leading-tight tracking-[-0.01em] text-forest sm:text-4xl">
+          <p className="label-caps mt-4 text-caramel-dark sm:mt-6">Os preferidos dos leitores</p>
+          <h1 className="mt-2 font-display text-2xl font-normal leading-tight tracking-[-0.01em] text-forest sm:mt-3 sm:text-4xl">
             Mais Vendidos
           </h1>
-          <p className="mt-3 max-w-[38rem] font-body text-sm font-normal leading-relaxed text-coffee-soft sm:text-base">
+          <p className="mt-2 max-w-[38rem] font-body text-sm font-normal leading-relaxed text-coffee-soft sm:mt-3 sm:text-base">
             As obras mais lidas, celebradas e procuradas na Papiro. Seleção de
             leituras fundamentais que conquistaram nossa comunidade de leitores.
           </p>
@@ -136,10 +136,10 @@ export default function MaisVendidos() {
       </section>
 
       {/* Conteúdo Principal */}
-      <section className="mx-auto max-w-[1400px] px-5 py-12 sm:px-8 sm:py-16">
+      <section className="mx-auto max-w-[1400px] px-4 py-6 sm:px-8 sm:py-16">
         {/* Barra de Busca e Filtros */}
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="relative w-full max-w-md">
+        <div className="mt-4 flex flex-col gap-4 sm:mt-0 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+          <div className="relative w-full max-w-none lg:max-w-md">
             <input
               type="search"
               value={termoBusca}
@@ -167,14 +167,14 @@ export default function MaisVendidos() {
           </div>
 
           {categorias.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden">
               <button
                 type="button"
                 onClick={() => filtrarPor(null)}
-                className={`rounded-sm px-4 py-2 font-body text-2xs font-semibold uppercase tracking-wider transition-colors duration-150 ${
+                className={`shrink-0 rounded-full border px-4 py-2 font-body text-2xs font-semibold uppercase tracking-wider transition-colors duration-150 sm:rounded-sm ${
                   categoriaId === null
-                    ? 'bg-forest text-cream-soft shadow-sm anel-foco-claro'
-                    : 'border border-line-strong bg-cream-soft text-coffee-soft hover:border-forest hover:text-forest'
+                    ? 'border-forest bg-forest text-cream-soft shadow-sm anel-foco-claro'
+                    : 'border-line-strong bg-cream-soft text-coffee-soft hover:border-forest hover:text-forest'
                 }`}
               >
                 Todas
@@ -187,10 +187,10 @@ export default function MaisVendidos() {
                     key={cat.id}
                     type="button"
                     onClick={() => filtrarPor(cat.id)}
-                    className={`rounded-sm px-4 py-2 font-body text-2xs font-semibold uppercase tracking-wider transition-colors duration-150 ${
+                    className={`shrink-0 rounded-full border px-4 py-2 font-body text-2xs font-semibold uppercase tracking-wider transition-colors duration-150 sm:rounded-sm ${
                       ativo
-                        ? 'bg-forest text-cream-soft shadow-sm anel-foco-claro'
-                        : 'border border-line-strong bg-cream-soft text-coffee-soft hover:border-forest hover:text-forest'
+                        ? 'border-forest bg-forest text-cream-soft shadow-sm anel-foco-claro'
+                        : 'border-line-strong bg-cream-soft text-coffee-soft hover:border-forest hover:text-forest'
                     }`}
                   >
                     {cat.name}
@@ -222,15 +222,15 @@ export default function MaisVendidos() {
         <div
           role="status"
           aria-busy={carregando}
-          className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 sm:mt-8 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 xl:grid-cols-4"
         >
           {carregando &&
             Array.from({ length: ITENS_POR_PAGINA }).map((_, i) => (
               <div key={`skeleton-${i}`} className="flex flex-col">
                 <div className="aspect-[3/4] animate-pulse rounded-md bg-line/60" />
-                <div className="mt-5 h-6 w-4/5 animate-pulse rounded-sm bg-line/60" />
+                <div className="mt-3 h-5 w-4/5 animate-pulse rounded-sm bg-line/60 sm:mt-5 sm:h-6" />
                 <div className="mt-2 h-3 w-2/5 animate-pulse rounded-sm bg-line/50" />
-                <div className="mt-4 h-5 w-1/3 animate-pulse rounded-sm bg-line/60" />
+                <div className="mt-3 h-5 w-1/3 animate-pulse rounded-sm bg-line/60 sm:mt-4" />
               </div>
             ))}
 

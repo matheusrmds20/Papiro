@@ -349,8 +349,8 @@ export default function Checkout() {
 
  return (
  <main className="bg-cream-deep min-h-screen">
- <div className="mx-auto max-w-[1400px] px-5 py-12 sm:px-8 sm:py-16">
- <h1 className="font-display text-3xl leading-tight font-normal text-coffee sm:text-4xl">
+ <div className="mx-auto max-w-[1400px] px-4 py-6 sm:px-8 sm:py-16">
+ <h1 className="font-display text-2xl leading-tight font-normal text-coffee sm:text-4xl">
  Finalizar compra
  </h1>
         {/* Aviso de Demonstração / Dados Não Reais */}
@@ -361,7 +361,7 @@ export default function Checkout() {
           </p>
         </div>
 
- <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+ <div className="mt-6 grid gap-6 sm:mt-10 sm:gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
  <ResumoPedido
  itens={resumoEnviado?.itens ?? itens}
  subtotal={resumoEnviado?.subtotal ?? subtotal}
@@ -373,9 +373,9 @@ export default function Checkout() {
  />
 
  {/* Seção de Seleção e Checkout */}
- <section className="rounded-md border border-line bg-cream-soft p-6 sm:p-9 shadow-sm flex flex-col justify-between">
+ <section className="rounded-md border border-line bg-cream-soft p-4 sm:p-9 shadow-sm flex flex-col justify-between">
  <div>
- <h2 className="font-display text-2xl font-normal text-coffee">
+ <h2 className="font-display text-xl font-normal text-coffee sm:text-2xl">
  Entrega e Pagamento
  </h2>
 
@@ -411,7 +411,7 @@ export default function Checkout() {
  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-forest text-cream-soft font-bold text-xl shadow-sm mb-3">
  ✓
  </div>
- <h3 className="font-display text-2xl font-normal text-coffee">
+ <h3 className="font-display text-xl font-normal text-coffee sm:text-2xl">
  Pedido #{pedido.id} criado!
  </h3>
  <p className="font-body text-sm text-coffee-soft mt-2">
@@ -434,7 +434,7 @@ export default function Checkout() {
  </p>
  </div>
  ) : (
- <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-8">
+ <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-6 sm:mt-8 sm:space-y-8">
  {/* 1. Seletor de Endereço de Entrega */}
  <fieldset disabled={enviando || !autenticado}>
  <SeletorEndereco

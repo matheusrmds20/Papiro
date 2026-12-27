@@ -13,7 +13,7 @@ export default function GaleriaLivro({ imagens, titulo }) {
  <div
  onMouseEnter={() => setZoom(true)}
  onMouseLeave={() => setZoom(false)}
- className="relative flex aspect-square items-center justify-center overflow-hidden rounded-md bg-cream-tint/70 ring-1 ring-line"
+ className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-md bg-cream-tint/70 ring-1 ring-line sm:aspect-square"
  >
  <img
  src={imagens[ativa]}
@@ -34,7 +34,7 @@ export default function GaleriaLivro({ imagens, titulo }) {
  </div>
 
  {/* Miniaturas */}
- <div className="mt-4 grid grid-cols-4 gap-3">
+ <div className="mt-3 grid grid-cols-4 gap-2 sm:mt-4 sm:gap-3">
  {imagens.map((imagem, i) => (
  <button
  key={i}

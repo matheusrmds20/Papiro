@@ -59,8 +59,8 @@ export default function Carrinho() {
 
   return (
     <main className="bg-cream-deep">
-      <div className="mx-auto max-w-[1400px] px-5 py-12 sm:px-8 sm:py-16">
-        <h1 className="font-display text-3xl leading-tight font-normal text-coffee sm:text-4xl">
+      <div className="mx-auto max-w-[1400px] px-3 pb-28 pt-4 sm:px-8 sm:pb-16 sm:pt-16">
+        <h1 className="font-display text-lg leading-tight font-normal text-coffee sm:text-4xl">
           Sacola de compras
         </h1>
 
@@ -90,15 +90,15 @@ export default function Carrinho() {
         )}
 
         {carregando && itens.length === 0 ? (
-          <p className="mt-10 border-y border-line py-16 text-center font-body text-sm tracking-wide text-coffee-soft">
+          <p className="mt-6 border-y border-line py-12 text-center font-body text-sm tracking-wide text-coffee-soft sm:mt-10 sm:py-16">
             Abrindo sua sacola…
           </p>
         ) : itens.length === 0 ? (
-          <p className="mt-10 border-y border-line py-16 text-center font-display text-2xl text-coffee-soft">
+          <p className="mt-6 border-y border-line py-12 text-center font-display text-2xl text-coffee-soft sm:mt-10 sm:py-16">
             Sua sacola está vazia.
           </p>
         ) : (
-          <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_380px] lg:gap-14">
+          <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_380px] lg:gap-14 sm:mt-10">
             {/* Lista */}
             <div>
               {/* Cabeçalho da tabela — só no desktop */}
@@ -146,12 +146,12 @@ export default function Carrinho() {
 
         {/* Recomendações — vindas do catálogo real */}
         {recomendadosLista.length > 0 && (
-          <section className="mt-20 border-t border-line pt-14 sm:mt-24">
-            <h2 className="text-center font-display text-3xl leading-tight font-normal text-forest sm:text-4xl">
+          <section className="mt-10 border-t border-line pt-8 sm:mt-24 sm:pt-14">
+            <h2 className="text-center font-display text-2xl leading-tight font-normal text-forest sm:text-4xl">
               Você também pode gostar destes momentos tranquilos
             </h2>
 
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-6 grid grid-cols-2 gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
               {recomendadosLista.map((item) => (
                 <CartaoRecomendado
                   key={item.id}

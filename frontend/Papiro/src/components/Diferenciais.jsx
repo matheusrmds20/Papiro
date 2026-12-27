@@ -54,7 +54,7 @@ export default function Diferenciais() {
   return (
     <section
       id="diferenciais"
-      className="relative isolate overflow-hidden bg-gradient-to-b from-[#012618] via-forest to-[#011e13] py-20 text-cream-soft sm:py-28"
+      className="relative isolate overflow-hidden bg-gradient-to-b from-[#012618] via-forest to-[#011e13] py-10 text-cream-soft sm:py-28"
     >
       {/* Elementos decorativos de fundo */}
       <div className="pointer-events-none absolute -left-20 -top-20 opacity-5">
@@ -73,7 +73,7 @@ export default function Diferenciais() {
             </span>
           </div>
 
-          <h2 className="mt-4 font-display text-3xl font-light leading-tight tracking-[-0.01em] text-cream sm:text-4xl">
+          <h2 className="mt-3 font-display text-2xl font-light leading-tight tracking-[-0.01em] text-cream sm:mt-4 sm:text-4xl">
             Por que escolher a nossa livraria?
           </h2>
 
@@ -83,7 +83,7 @@ export default function Diferenciais() {
         </div>
 
         {/* Grade de Cartões de Diferenciais */}
-        <div className="mt-16 grid gap-8 md:grid-cols-3">
+        <div className="mt-8 grid gap-6 sm:mt-16 sm:gap-8 md:grid-cols-3">
           {diferenciais.map((item) => (
             <article
               key={item.numero}

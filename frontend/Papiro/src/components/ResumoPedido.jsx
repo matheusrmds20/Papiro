@@ -10,7 +10,7 @@ export default function ResumoPedido({
   formatarPreco,
 }) {
   return (
-    <aside className="rounded-md border border-line bg-cream-tint/60 p-6 sm:p-7">
+    <aside className="rounded-md border border-line bg-cream-tint/60 p-4 sm:p-7">
       <div className="flex items-baseline justify-between gap-4 border-b border-line pb-4">
         <h2 className="font-display text-xl font-normal text-coffee">
           Resumo do pedido
@@ -22,16 +22,16 @@ export default function ResumoPedido({
 
       <ul className="divide-y divide-line">
         {itens.map((item) => (
-          <li key={item.id} className="flex gap-4 py-5">
+          <li key={item.id} className="flex gap-3 py-3 sm:gap-4 sm:py-5">
             <img
               src={item.imagem}
               alt={`Capa de ${item.titulo}`}
-              className="h-[92px] w-16 shrink-0 rounded-sm object-contain shadow-sm"
+              className="h-[72px] w-12 shrink-0 rounded-sm object-contain shadow-sm sm:h-[92px] sm:w-16"
             {...atributosCapa(item.imagem, { larguraExibida: 92, ajuste: 'contain' })}
             />
 
             <div className="min-w-0 flex-1">
-              <h3 className="font-display text-lg font-medium leading-snug text-coffee">
+              <h3 className="line-clamp-2 font-display text-sm font-medium leading-snug text-coffee sm:text-lg">
                 {item.titulo}
               </h3>
               <p className="mt-0.5 font-body text-xs font-medium text-coffee-soft">
@@ -51,7 +51,7 @@ export default function ResumoPedido({
         ))}
       </ul>
 
-      <dl className="flex flex-col gap-3 border-t border-line pt-5">
+      <dl className="flex flex-col gap-2 border-t border-line pt-3 sm:gap-3 sm:pt-5">
         <div className="flex items-baseline justify-between gap-4">
           <dt className="font-body text-sm font-medium text-coffee-soft">Subtotal</dt>
           <dd className="font-body text-sm font-medium text-coffee">
@@ -78,11 +78,11 @@ export default function ResumoPedido({
         </div>
       </dl>
 
-      <div className="mt-5 flex items-baseline justify-between gap-4 border-t border-line-strong pt-5">
-        <span className="font-body text-lg font-semibold text-coffee">
+      <div className="mt-3 flex items-baseline justify-between gap-4 border-t border-line-strong pt-3 sm:mt-5 sm:pt-5">
+        <span className="font-body text-base font-semibold text-coffee sm:text-lg">
           Total
         </span>
-        <span className="font-display text-2xl font-semibold text-forest">
+        <span className="font-display text-xl font-semibold text-forest sm:text-2xl">
           {formatarPreco(total)}
         </span>
       </div>

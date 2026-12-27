@@ -18,7 +18,7 @@ export default function PainelCompra({
  <div>
  {/* Preço */}
  <div className="flex flex-wrap items-baseline gap-3">
- <span className="font-display text-3xl leading-none font-semibold text-forest">
+ <span className="font-display text-2xl leading-none font-semibold text-forest sm:text-3xl">
  {preco}
  </span>
  {precoAntigo && (
@@ -33,7 +33,7 @@ export default function PainelCompra({
  </p>
  )}
 
- <p className="mt-6 font-body text-sm font-normal text-coffee-soft">
+ <p className="mt-4 font-body text-sm font-normal text-coffee-soft sm:mt-6">
  {esgotado
  ? 'Indisponível no momento.'
  : `Em estoque${stockQty !== null ? ` (${stockQty} un.)` : ''}. Enviamos em até 24 horas com embrulho artesanal.`}
@@ -67,7 +67,7 @@ export default function PainelCompra({
  data-testid="btn-add-carrinho"
  onClick={onAdicionar}
  disabled={esgotado}
- className="anel-foco-claro mt-5 w-full rounded-sm bg-forest py-4 font-body text-xs font-semibold uppercase tracking-[0.2em] text-cream-soft shadow-md transition-colors duration-150 ease-[var(--ease-cozy)] hover:bg-forest-soft hover:shadow-lg focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-50"
+ className="anel-foco-claro mt-4 w-full rounded-sm bg-forest py-4 font-body text-xs font-semibold uppercase tracking-[0.2em] text-cream-soft shadow-md transition-colors duration-150 ease-[var(--ease-cozy)] hover:bg-forest-soft hover:shadow-lg focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-50 sm:mt-5"
  >
  {esgotado ? 'Esgotado' : 'Adicionar à sacola'}
  </button>

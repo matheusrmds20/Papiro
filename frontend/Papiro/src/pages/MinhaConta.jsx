@@ -138,11 +138,11 @@ export default function MinhaConta() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-5 py-14 sm:py-20">
+    <main className="mx-auto w-full max-w-6xl px-3 py-6 sm:px-5 sm:py-20">
       <div className="flex flex-col overflow-hidden rounded-md bg-cream-soft shadow-float ring-1 ring-line md:flex-row">
         {/* Coluna lateral */}
         <aside className="border-b border-line bg-cream md:w-[280px] md:border-b-0 md:border-r">
-          <div className="flex items-center gap-4 px-8 py-10">
+          <div className="flex items-center gap-3 px-5 py-5 sm:px-8 sm:py-10">
             <div className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-gold/15 ring-1 ring-gold/40">
               <span className="font-display text-2xl font-medium text-caramel-dark">
                 {usuario?.full_name?.[0]?.toUpperCase() ?? '?'}
@@ -158,7 +158,7 @@ export default function MinhaConta() {
             </div>
           </div>
 
-          <nav className="flex flex-col gap-1 px-4 pb-10 md:px-6">
+          <nav className="flex flex-col gap-1 px-3 pb-5 sm:px-4 sm:pb-10 md:px-6">
             {ABAS.map(({ id, rotulo, icone: Icone }) => (
               <button
                 key={id}
@@ -178,7 +178,7 @@ export default function MinhaConta() {
         </aside>
 
         {/* Conteúdo */}
-        <section className="min-h-[540px] flex-1 px-6 py-10 sm:px-10">
+        <section className="min-h-[540px] flex-1 px-4 py-6 sm:px-10 sm:py-10">
           {aba === 'pedidos' && <AbaPedidos />}
           {aba === 'dados' && <AbaDados />}
           {aba === 'wishlist' && <AbaWishlist />}
@@ -268,7 +268,7 @@ function AbaPedidos() {
 
   return (
     <>
-      <h2 className="font-display text-3xl text-coffee">Meus pedidos</h2>
+      <h2 className="font-display text-2xl text-coffee sm:text-3xl">Meus pedidos</h2>
 
       {erro && (
         <div role="alert" className="mt-6 rounded-sm border border-[#a4533f]/30 bg-[#a4533f]/[0.06] px-4 py-3 font-body text-xs text-[#a4533f]">
@@ -390,7 +390,7 @@ function AbaDados() {
 
   return (
     <>
-      <h2 className="font-display text-3xl text-coffee">Dados pessoais</h2>
+      <h2 className="font-display text-2xl text-coffee sm:text-3xl">Dados pessoais</h2>
 
       {!editando ? (
         <LeituraDados
@@ -668,7 +668,7 @@ function SecaoSenha({ usuario }) {
   return (
     <section aria-labelledby="titulo-senha" className="mt-14 max-w-md border-t border-line pt-10">
       <div className="flex flex-wrap items-baseline justify-between gap-4">
-        <h3 id="titulo-senha" className="font-display text-2xl text-coffee">
+        <h3 id="titulo-senha" className="font-display text-xl text-coffee sm:text-2xl">
           Alterar senha
         </h3>
         <button
@@ -819,7 +819,7 @@ function AbaWishlist() {
 
   return (
     <>
-      <h2 className="font-display text-3xl text-coffee">Lista de desejos</h2>
+      <h2 className="font-display text-2xl text-coffee sm:text-3xl">Lista de desejos</h2>
 
       {erro && (
         <div role="alert" className="mt-6 rounded-sm border border-[#a4533f]/30 bg-[#a4533f]/[0.06] px-4 py-3 font-body text-xs text-[#a4533f]">
@@ -950,7 +950,7 @@ function AbaEnderecos() {
   return (
     <>
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-3xl text-coffee">Endereços</h2>
+        <h2 className="font-display text-2xl text-coffee sm:text-3xl">Endereços</h2>
         <button
           type="button"
           onClick={() => abrirModal({ modo: 'novo' })}
@@ -1100,7 +1100,7 @@ function AbaPagamentos() {
   return (
     <>
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-3xl text-coffee">Pagamentos</h2>
+        <h2 className="font-display text-2xl text-coffee sm:text-3xl">Pagamentos</h2>
       </div>
 
       <p className="mt-3 max-w-2xl font-body text-xs leading-relaxed text-coffee-soft">

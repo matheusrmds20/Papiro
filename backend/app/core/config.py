@@ -22,9 +22,7 @@ class Settings(BaseSettings):
         "testserver",
         "localhost",
         "127.0.0.1",
-        # Domínio customizado da API (same-site com o front `papiro.matheuslab.xyz`).
         "api.papiro.matheuslab.xyz",
-        # Host de origem do Render (health checks internos / fallback).
         "e-commerce-de-livros-api.onrender.com",
     ]
     FORCE_HTTPS: bool = False
