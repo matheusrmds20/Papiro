@@ -18,7 +18,6 @@ const Admin = lazy(() => import('../pages/Admin'))
 const PaginaRetornoPagamento = lazy(() =>
   import('../components/PaginaRetornoPagamento'),
 )
-const MobilePreview = lazy(() => import('../pages/MobilePreview'))
 
 import { useAuth } from '../context/auth-context'
 
@@ -75,7 +74,6 @@ export default function Rotas() {
         </Route>
 
         {/* Fora da moldura */}
-        <Route path="mobile-preview" element={<MobilePreview />} />
         <Route path="admin" element={<AdminRota />} />
         <Route path="payment/:status" element={<PaginaRetornoPagamento />} />
 
