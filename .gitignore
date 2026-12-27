@@ -83,6 +83,11 @@ backend/_auth_test.db
 !backend/README_WEBHOOK_SIGNATURE_DECISION.md
 !backend/deploy.md
 !frontend/README.md
+!docs/ARCHITECTURE.md
+!docs/DECISIONS.md
+!docs/DEPLOY.md
+!docs/SECURITY.md
+!docs/SETUP.md
 
 
 
