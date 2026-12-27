@@ -7,20 +7,20 @@ from jose import ExpiredSignatureError, JWTError
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.api.exceptions import (
-    AccountLockedException,
-    InactiveUserException,
-    InvalidCredentialsException,
-    InvalidTokenException,
-    TokenExpiredException,
-    UserNotFoundException,
-)
 from app.core.security import (
     create_access_token,
     create_refresh_token,
     decode_token,
     hash_password,
     verify_password,
+)
+from app.domain.exceptions import (
+    AccountLockedException,
+    InactiveUserException,
+    InvalidCredentialsException,
+    InvalidTokenException,
+    TokenExpiredException,
+    UserNotFoundException,
 )
 from app.models.refresh_token import RefreshToken
 from app.models.user import User

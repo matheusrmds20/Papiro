@@ -1,7 +1,7 @@
 import pytest
 
 import app.services.user_service as user_module
-from app.api.exceptions import (
+from app.domain.exceptions import (
     BadRequestException,
     EmailAlreadyExistsException,
     ForbiddenException,

@@ -44,7 +44,8 @@ export default function Footer() {
 
   const irPara = (page) => {
     navigate(URL_DA_PAGINA[page] ?? '/')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    const prefereReduzido = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+    window.scrollTo({ top: 0, behavior: prefereReduzido ? 'instant' : 'smooth' })
   }
 
 
@@ -130,6 +131,9 @@ export default function Footer() {
         <div className="mt-8 flex flex-col gap-3 border-t border-line/80 pt-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-body text-2xs tracking-wide text-coffee-faint">
             © {new Date().getFullYear()} Papiro Livraria. Todos os direitos reservados.
+          </p>
+          <p className="font-body text-2xs tracking-wide text-coffee-faint/80 sm:text-center">
+            Projeto de demonstração técnica e portfólio (sem fins comerciais).
           </p>
           <p className="font-display text-xs italic text-coffee-faint">
             Livros para dias lentos.

@@ -3,7 +3,7 @@ from datetime import datetime
 
 import pytest
 
-from app.api.exceptions import (
+from app.domain.exceptions import (
     ConflictException,
     ForbiddenException,
     NewsletterSubscriberNotFoundException,

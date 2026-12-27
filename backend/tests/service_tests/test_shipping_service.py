@@ -2,7 +2,7 @@ from unittest.mock import patch
 
 import pytest
 
-from app.api.exceptions import (
+from app.domain.exceptions import (
     ForbiddenException,
     IntegrationRejectedError,
     IntegrationUnavailableError,

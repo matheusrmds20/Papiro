@@ -1,6 +1,6 @@
 import pytest
 
-from app.api.exceptions import (
+from app.domain.exceptions import (
     CartAlreadyExistsException,
     CartItemNotFoundException,
     CartNotFoundException,

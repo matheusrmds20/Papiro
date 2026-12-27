@@ -1,6 +1,14 @@
 from datetime import datetime
 
-from sqlalchemy import Column, DateTime, Float, ForeignKey, Integer, String, UniqueConstraint
+from sqlalchemy import (
+    Column,
+    DateTime,
+    ForeignKey,
+    Integer,
+    Numeric,
+    String,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import relationship
 
 from app.db.base import Base
@@ -18,7 +26,7 @@ class Payment(Base):
     provider = Column(String(255), nullable=False)
     provider_payment_id = Column(String(255), nullable=True, index=True)
     provider_preference_id = Column(String(255), nullable=True)
-    amount = Column(Float, nullable=False)
+    amount = Column(Numeric(10, 2), nullable=False)
     currency = Column(String(3), nullable=False)
     status = Column(String(255), nullable=False)
     created_at = Column(DateTime, nullable=False, default=datetime.now)

@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import Boolean, Column, DateTime, Float, ForeignKey, Integer, String
+from sqlalchemy import Boolean, Column, DateTime, Float, ForeignKey, Integer, Numeric, String
 from sqlalchemy.orm import relationship
 
 from app.db.base import Base
@@ -22,7 +22,7 @@ class Product(Base):
     pages = Column(Integer, nullable=True)
     language = Column(String(50), nullable=True)
     synopsis = Column(String(500), nullable=True)
-    price = Column(Float, nullable=False)
+    price = Column(Numeric(10, 2), nullable=False)
     discount_pct = Column(Integer, nullable=True)
     stock_qty = Column(Integer, nullable=False)
     weight_kg = Column(Float, nullable=True)

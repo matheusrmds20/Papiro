@@ -3,9 +3,9 @@ from decimal import Decimal
 
 import pytest
 
-from app.api.exceptions import InvalidCouponException
-from app.models.coupon import Coupon, DiscountType
-from app.services.pricing import (
+from app.domain.exceptions import InvalidCouponException
+from app.domain.pricing import (
+    Desconto,
     calcular_desconto,
     calcular_totais,
     preco_com_desconto_produto,
@@ -14,19 +14,16 @@ from app.services.pricing import (
 )
 
 
-def make_coupon(**kwargs):
+def make_desconto(**kwargs):
     fields = dict(
-        id=1,
         code="PROMO10",
-        discount_type=DiscountType.PERCENTAGE,
-        discount_value=10.0,
-        min_purchase=None,
-        max_discount=None,
-        is_active=True,
-        used_count=0,
+        tipo="percentage",
+        valor=Decimal("10"),
+        minimo_compra=None,
+        teto=None,
     )
     fields.update(kwargs)
-    return Coupon(**fields)
+    return Desconto(**fields)
 
 
 class Item:
@@ -86,7 +83,7 @@ class TestCalcularTotaisSemCupom:
 class TestCalcularTotaisComCupom:
     def test_percentual(self):
         subtotal, desconto, _, total = calcular_totais(
-            [Item(100.0, 1)], coupon=make_coupon(discount_value=10.0)
+            [Item(100.0, 1)], desconto=make_desconto(valor=Decimal("10"))
         )
 
         assert subtotal == 100.0
@@ -96,8 +93,8 @@ class TestCalcularTotaisComCupom:
     def test_fixo(self):
         _, desconto, _, total = calcular_totais(
             [Item(100.0, 1)],
-            coupon=make_coupon(
-                discount_type=DiscountType.FIXED, discount_value=15.0
+            desconto=make_desconto(
+                tipo="fixed", valor=Decimal("15")
             ),
         )
 
@@ -107,7 +104,7 @@ class TestCalcularTotaisComCupom:
     def test_teto_max_discount(self):
         _, desconto, _, total = calcular_totais(
             [Item(100.0, 1)],
-            coupon=make_coupon(discount_value=50.0, max_discount=20.0),
+            desconto=make_desconto(valor=Decimal("50"), teto=Decimal("20")),
         )
 
         assert desconto == 20.0
@@ -117,8 +114,8 @@ class TestCalcularTotaisComCupom:
 
         _, desconto, _, total = calcular_totais(
             [Item(30.0, 1)],
-            coupon=make_coupon(
-                discount_type=DiscountType.FIXED, discount_value=100.0
+            desconto=make_desconto(
+                tipo="fixed", valor=Decimal("100")
             ),
         )
 
@@ -128,7 +125,7 @@ class TestCalcularTotaisComCupom:
     def test_frete_entra_no_total(self):
         subtotal, desconto, frete, total = calcular_totais(
             [Item(100.0, 1)],
-            coupon=make_coupon(discount_value=10.0),
+            desconto=make_desconto(valor=Decimal("10")),
             shipping_cost=27.5,
         )
 
@@ -144,24 +141,24 @@ class TestMinPurchase:
         itens = [Item(33.33, 3)]
         with pytest.raises(InvalidCouponException):
             calcular_totais(
-                itens, coupon=make_coupon(min_purchase=100.0)
+                itens, desconto=make_desconto(minimo_compra=Decimal("100"))
             )
 
 
         _, _, _, total = calcular_totais(
-            [Item(100.0, 1)], coupon=make_coupon(min_purchase=100.0)
+            [Item(100.0, 1)], desconto=make_desconto(minimo_compra=Decimal("100"))
         )
         assert total == 90.0
 
     def test_abaixo_do_minimo_falha(self):
         with pytest.raises(InvalidCouponException):
             calcular_totais(
-                [Item(50.0, 1)], coupon=make_coupon(min_purchase=100.0)
+                [Item(50.0, 1)], desconto=make_desconto(minimo_compra=Decimal("100"))
             )
 
     def test_sem_min_purchase_nao_falha(self):
         _, _, _, total = calcular_totais(
-            [Item(1.0, 1)], coupon=make_coupon(min_purchase=None)
+            [Item(1.0, 1)], desconto=make_desconto(minimo_compra=None)
         )
         assert total == 0.9
 
@@ -172,8 +169,8 @@ class TestCalcularDescontoIsolado:
 
     def test_quantiza_centavos(self):
 
-        coupon = make_coupon(discount_value=10.0)
-        assert calcular_desconto(Decimal("33.33"), coupon) == Decimal("3.33")
+        desconto = make_desconto(valor=Decimal("10"))
+        assert calcular_desconto(Decimal("33.33"), desconto) == Decimal("3.33")
 
 
 class TestQuantize:

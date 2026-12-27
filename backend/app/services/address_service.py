@@ -1,10 +1,10 @@
-from app.api.exceptions import (
+from app.db.transaction import transacao
+from app.domain.exceptions import (
     AddressForbiddenException,
     AddressLinkedToOrdersException,
     AddressNotFoundException,
     ConflictException,
 )
-from app.db.transaction import transacao
 from app.models.address import Address
 from app.models.order import Order
 from app.repositories.address_repo import AddressRepository

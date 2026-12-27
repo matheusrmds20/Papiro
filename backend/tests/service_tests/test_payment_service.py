@@ -2,7 +2,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from app.api.exceptions import (
+from app.domain.exceptions import (
     BadRequestException,
     ConflictException,
     ForbiddenException,
@@ -209,7 +209,7 @@ class TestGetHistory:
     def test_get_history_user_inexistente_levanta_erro(
         self, payment_service, user_repo
     ):
-        from app.api.exceptions import UserNotFoundException
+        from app.domain.exceptions import UserNotFoundException
 
         user_repo.get_by_id.return_value = None
 
@@ -338,6 +338,54 @@ class TestCreateCheckout:
         } in items
 
         assert round(sum(i["unit_price"] * i["quantity"] for i in items), 2) == 90.0
+
+    def test_create_checkout_aceita_total_decimal_exato(
+        self, payment_service, order_repo, payment_repo, payment_gateway
+    ):
+        """Colunas Numeric chegam como Decimal: a soma deve bater sem float."""
+        from decimal import Decimal
+
+        order_repo.get_by_id.return_value = make_order(
+            subtotal=Decimal("90.00"),
+            discount_amount=Decimal("10.00"),
+            shipping_cost=Decimal("0.00"),
+            total=Decimal("90.00"),
+        )
+        order_repo.get_with_items_products.return_value = [
+            make_order_item(price=Decimal("50.00"))
+        ]
+        payment_repo.get_by_order_id.return_value = []
+        payment_gateway.create_preference.return_value = {
+            "id": "PREF1",
+            "init_point": "https://mp/checkout/PREF1",
+        }
+
+        payment_service.create_checkout(1, 1)
+
+        payment_gateway.create_preference.assert_called_once()
+        items = payment_gateway.create_preference.call_args.args[0]["items"]
+        assert round(sum(i["unit_price"] * i["quantity"] for i in items), 2) == 90.0
+
+    def test_create_checkout_recusa_total_decimal_divergente(
+        self, payment_service, order_repo, payment_repo, payment_gateway
+    ):
+        from decimal import Decimal
+
+        order_repo.get_by_id.return_value = make_order(
+            subtotal=Decimal("100.00"),
+            discount_amount=Decimal("0.00"),
+            shipping_cost=Decimal("0.00"),
+            total=Decimal("90.01"),
+        )
+        order_repo.get_with_items_products.return_value = [
+            make_order_item(price=Decimal("50.00"))
+        ]
+        payment_repo.get_by_order_id.return_value = []
+
+        with pytest.raises(ConflictException):
+            payment_service.create_checkout(1, 1)
+
+        payment_gateway.create_preference.assert_not_called()
 
     def test_create_checkout_recusa_total_inconsistente(
         self, payment_service, order_repo, payment_repo, payment_gateway

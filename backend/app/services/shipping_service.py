@@ -1,6 +1,7 @@
 from datetime import datetime
 
-from app.api.exceptions import (
+from app.core.config import get_settings
+from app.domain.exceptions import (
     ForbiddenException,
     IntegrationError,
     IntegrationUnavailableError,
@@ -9,14 +10,13 @@ from app.api.exceptions import (
     ShippingNotConfiguredException,
     ShippingUnavailableException,
 )
-from app.core.config import get_settings
+from app.domain.pricing import quantize as centavos
+from app.domain.pricing import to_decimal
 from app.integrations.MelhorEnvio.gateway import MelhorEnvioGateway
 from app.models.order import OrderStatus
 from app.repositories.address_repo import AddressRepository
 from app.repositories.cart_repo import CartRepository
 from app.repositories.order_repo import OrderRepository
-from app.services.pricing import quantize as centavos
-from app.services.pricing import to_decimal
 
 settings = get_settings()
 

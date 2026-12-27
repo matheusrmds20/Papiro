@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from app.api.exceptions import (
+from app.domain.exceptions import (
     AddressForbiddenException,
     AddressNotFoundException,
     BadRequestException,

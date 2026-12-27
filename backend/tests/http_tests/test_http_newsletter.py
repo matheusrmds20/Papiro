@@ -4,7 +4,7 @@ from unittest.mock import Mock
 import pytest
 from helpers import assert_error, assert_validation_error
 
-from app.api.exceptions import (
+from app.domain.exceptions import (
     ConflictException,
     ForbiddenException,
     NewsletterSubscriberNotFoundException,
