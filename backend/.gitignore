@@ -21,3 +21,5 @@ scripts/
 
 # Resíduos de instalação do pip (criados na raiz do backend)
 pip-*/
+
+scripts/

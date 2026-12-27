@@ -5,7 +5,7 @@ import { ArrowRightIcon } from './Icons'
 import { formatarPreco } from '../api/adapters'
 
 
-const LIMITE_DESTAQUES = 8
+const LIMITE_DESTAQUES = 4
 
 export default function LivrosDestaque({
  livros = [],
